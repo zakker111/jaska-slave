@@ -92,3 +92,7 @@ details p{margin:10px 0 2px}
 .shots { margin: 22px 0; }
 .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; margin-bottom:14px; background: #070d15; }
 .shots figcaption { color: var(--muted); font-size: 14px; line-height: 1.5; max-width: 760px; }
+.chat-shots { display: grid; grid-template-columns: minmax(200px, 290px) 1fr; gap: 14px; align-items: start; }
+.chat-shots img { margin-bottom: 0; background: #dfe7ef; }
+.chat-shots figcaption { grid-column: 1 / -1; max-width: none; }
+@media (max-width: 760px) { .chat-shots { grid-template-columns: 1fr; } }
