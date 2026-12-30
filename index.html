@@ -4,30 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jaska Slave — self-hosted AI assistant</title>
-<meta name="description" content="How Jaska Slave works: a self-hosted assistant on one home laptop with local AI models, memory, a 3D brain map, voice, a music maker, a dashboard and every command.">
+<meta name="description" content="How Jaska Slave works: a self-hosted assistant on one home laptop with local AI models, memory, a 3D brain map, voice, a music maker, a workshop, a dashboard and every command.">
 <meta name="theme-color" content="#0a1118">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1118'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%238ee6b8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#top"><span class="dot"></span> Jaska Slave</a>
     <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
     <nav id="nav">
-      <a href="#what">What it is</a>
-      <a href="#flow">How a message flows</a>
+      <a href="#setup">Setup</a>
+      <a href="#flow">Flow</a>
       <a href="#models">Models</a>
       <a href="#memory">Memory</a>
       <a href="#brain-map">Brain map</a>
       <a href="#dashboard">Dashboard</a>
+      <a href="#workshop">Workshop</a>
       <a href="#commands">Commands</a>
       <a href="#music">Music</a>
       <a href="#voice">Voice</a>
-      <a href="#safety">Safety</a>
+      <a href="#every">Everything else</a>
+      <a href="#control">Control</a>
       <a href="#alone">On its own</a>
-      <a href="#built">How it is built</a>
+      <a href="#built">Built</a>
+      <a href="#faq">FAQ</a>
     </nav>
   </div>
 </header>
@@ -37,43 +39,40 @@
   <div class="wrap">
     <p class="eyebrow">Self-hosted personal AI assistant</p>
     <h1>Jaska Slave</h1>
-    <p class="lead">A private AI helper that runs on one old home laptop. It has its own brain, memory, voice, music maker, dashboard and a live 3D brain map. No cloud AI answers its chat. It listens, talks, plays music, writes songs, watches the laptop and learns from its owner, called Master.</p>
+    <p class="lead">A private AI helper that runs on one old home laptop. It has its own brain, memory, voice, music maker, workshop, dashboard and a live 3D brain map. No cloud AI answers its chat. It listens, talks, plays music, writes songs, watches the laptop and learns from its owner, called Master.</p>
     <div class="stats">
       <div><b>330</b><span>commands</span></div>
       <div><b>5</b><span>local models</span></div>
       <div><b>1</b><span>home laptop</span></div>
       <div><b>0</b><span>cloud AI calls</span></div>
     </div>
-    <div class="chips"><a class="chip" href="#flow">Start with the message flow</a><a class="chip" href="#commands">See all commands</a><a class="chip" href="#brain-map">How the brain map works</a></div>
+    <div class="chips"><a class="chip" href="#flow">How a message flows</a><a class="chip" href="#brain-map">How the brain map works</a><a class="chip" href="#commands">All commands</a><a class="chip" href="#control">Control it</a></div>
   </div>
 </section>
 
-<section id="what" class="wrap section">
-  <h2>What Jaska Slave is</h2>
-  <p>Jaska Slave is a self-hosted assistant that lives on one home laptop. It runs local open-weight AI models through Ollama, a local model runner. Everything happens on that laptop: chat, memory, voice, music, images, monitoring and web pages. Pages stay on the private home network. There is no public login and no cloud account.</p>
+<section id="setup" class="wrap section">
+  <h2>The setup</h2>
+  <p>Jaska Slave runs on one old home laptop. The whole system is local: local models, local files, local web pages and a private home network. There is no cloud AI account and no cloud chat.</p>
   <div class="grid cards">
-    <div class="card"><h3>Its own brain</h3><p>A router picks a command or a local model for each message. A memory file, topic fact files and an embeddings index give it long-term recall.</p></div>
-    <div class="card"><h3>Its own voice</h3><p>A code-made robot voice speaks answers through the laptop speaker. Master alone controls mute and unmute. Quiet hours keep automatic lines silent at night.</p></div>
-    <div class="card"><h3>Its own music maker</h3><p>It writes original chip-style songs in code, with drums, bass lines and lead melodies. It scores them, renders audio and publishes finished songs to a public music page.</p></div>
-    <div class="card"><h3>Its own dashboard</h3><p>One page shows system health, weather, money, music, network, security, notes and more. A separate RAM watcher page tracks memory use over time.</p></div>
-    <div class="card"><h3>Its own 3D brain map</h3><p>A live read-only map of real files, models, services and commands, drawn as a 3D graph of nodes and weighted links that glow and fade as they are used.</p></div>
-    <div class="card"><h3>Its own work</h3><p>Timers make a daily song, run a nightly review, practise skills, test itself, take backups and check services. It ponders topics and writes small practice programs on its own.</p></div>
+    <div class="card"><h3>The machine</h3><p>A home laptop from about 2014. It has a quad-core Intel i7 CPU, 15 GB of RAM and no graphics card. It runs compressed memory in RAM (zram) before it uses disk swap, so it stays usable under load. It stays on all the time and sleep is blocked while Slave runs.</p></div>
+    <div class="card"><h3>The AI layer</h3><p>Small open-weight language models run through Ollama, a local model runner. The tiny model stays warm; larger models load on demand and are freed after use. A local embedding model turns memory lines into meaning vectors. No model call leaves the laptop.</p></div>
+    <div class="card"><h3>What runs on it</h3><p>Several local web pages: the dashboard, the chat page, the 3D brain map, the RAM watcher, the webcam and intruder pages, and the location page. Also the voxel game servers, the DNS filter (Pi-hole), backups, timers and the private phone link.</p></div>
+    <div class="card"><h3>Reach it from a phone</h3><p>Every page binds to the private home network and a private encrypted network (tailnet) for the owner's phone. There is no public link and no router port forward. Only the music page and the radio page are public, on purpose.</p></div>
+  </div>
+  <div class="grid cards two">
+    <div class="card"><h3>Capabilities in one list</h3><p>Chat and answers; fixed commands from one table; real news and Wikipedia; memory, facts, diary and corrections; local robot voice and hearing; music play, queue and song making; art and offline video; notes, lists and money; weather and rain; laptop control (sound, screen, brightness, apps, Bluetooth); reading files for Master; web search and page lookup; system, disk, network, security and service readings; backups, audit and restore; self-tests, skills, pondering and safe self-coding; a live 3D brain map and a RAM watcher.</p></div>
+    <div class="card"><h3>What it never does</h3><p>It never runs a shell command from chat. It never sends private data to the open web. It never lets a guest see private pages or memory. It never unmutes or mutes itself. It never changes live code without a proposal and a yes from Master. It never makes up news headlines.</p></div>
   </div>
 </section>
 
 <section id="flow" class="wrap section">
   <h2>How a message flows, end to end</h2>
-  <p>One message arrives from the chat card, the phone page or a voice line. It passes through a fixed order. Cheap rules run before any model, and a model runs only when it is needed.</p>
+  <p>One message arrives from the chat card, the phone page or a voice line. It passes a fixed order. Cheap rules run before any model, and a model runs only when needed.</p>
   <div class="diagram">
   <svg viewBox="0 0 920 420" role="img" aria-label="Message flow diagram">
     <defs>
       <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7cc4ff"/></marker>
-      <style>
-        .bx{fill:#12202e;stroke:#2a4660;rx:10}
-        .t{fill:#e6f1fb;font:600 14px system-ui,sans-serif}
-        .s{fill:#9db4c9;font:12px system-ui,sans-serif}
-        .ln{stroke:#7cc4ff;stroke-width:2;fill:none;marker-end:url(#a)}
-      </style>
+      <style>.bx{fill:#12202e;stroke:#2a4660;rx:10}.t{fill:#e6f1fb;font:600 14px system-ui,sans-serif}.s{fill:#9db4c9;font:12px system-ui,sans-serif}.ln{stroke:#7cc4ff;stroke-width:2;fill:none;marker-end:url(#a)}</style>
     </defs>
     <rect class="bx" x="20" y="170" width="130" height="70"/><text class="t" x="34" y="200">Message</text><text class="s" x="34" y="220">chat, phone, voice</text>
     <rect class="bx" x="190" y="20" width="170" height="66"/><text class="t" x="204" y="48">Link?</text><text class="s" x="204" y="68">open URL or page first</text>
@@ -107,11 +106,15 @@
     <li><b>Links open first.</b> A bare web address or domain is a link, not a file and not a command. It opens in a separate browser window and answers in one line.</li>
     <li><b>Think trigger.</b> A word like <code>think</code> or <code>think hard</code> anywhere in the message asks for a deeper local reasoning round. It is removed before any search or command.</li>
     <li><b>Fixed commands.</b> If the words match a real command, the command runs directly. No model runs. Exact wording is tried first, then meaning similarity. A read command needs a 0.80 score and a change command needs 0.88. A tiny model checks only borderline cases.</li>
-    <li><b>Real data paths.</b> News and Wikipedia queries go to real sources (RSS feeds and the Wikipedia API) and return headlines, links, source and fetch time. The model does not make up news.</li>
-    <li><b>Model picker.</b> For normal talk, the picker reads the message and sends it to the best local model: simple chat to 0.5b, short code to 1.5b, Finnish and hard questions to 3b, and the hardest planning or long writing to 7b. The user can override the model for one message or always.</li>
-    <li><b>Fallback and cache.</b> If a model fails or returns nothing, it retries once, then tries the next model in order. Each failed model is named in one plain line. An identical question within 60 seconds is answered from a small in-memory cache, marked cached. Answers that used a tool are never cached.</li>
-    <li><b>Answer and trace.</b> The answer goes to the card. It can also be spoken by the local voice. Every step writes a trace row, so the brain map can draw which models, files and services met in that message.</li>
+    <li><b>Real data paths.</b> News and Wikipedia go to real sources (RSS feeds and the Wikipedia API) and return headlines, links, source and fetch time. The model does not invent news.</li>
+    <li><b>Model picker.</b> For normal talk, the picker sends the message to the best local model: simple chat to 0.5b, short code to 1.5b, Finnish and hard questions to 3b, and the hardest planning or long writing to 7b. The user can override the model for one message or always.</li>
+    <li><b>Fallback and cache.</b> If a model fails or returns nothing, it retries once, then tries the next model in order. Each failed model is named in one line. An identical question within 60 seconds is answered from a small memory cache and marked cached. Answers that used a tool are never cached.</li>
+    <li><b>Answer and trace.</b> The answer goes to the card and can be spoken by the local voice. Every step writes a trace row, so the brain map can draw which models, files and services met in that message.</li>
   </ol>
+  <div class="card wide">
+    <h3>How plain text is understood</h3>
+    <p>Slave does not need exact spelling. It fixes common typos with a learned typo list and fuzzy matching, so a slightly wrong command still lands on the right action. If a message is short and unclear, it runs one chain: exact phrase, meaning match, one short reasoning step with the last few messages and the command names, then a plain answer. When a guess is doubtful, it says what it understood before it acts. It asks one short question only when there are two real readings and the action changes something; a "yes" saves the phrasing as a real command phrase and a "no" gives the two readings. A message it cannot place goes to an unknown-phrasings log so Master can teach it later. The word <code>think</code> anywhere in a message triggers the deeper round and is stripped before matching, so it never pollutes a search.</p>
+  </div>
 </section>
 
 <section id="models" class="wrap section">
@@ -166,52 +169,82 @@
 
 <section id="brain-map" class="wrap section">
   <h2>The 3D brain map</h2>
-  <p>The brain map is a live, read-only 3D picture of what Slave really is and what it did. It is served on a private network page. A visitor sees real nodes and real links, never invented data.</p>
+  <p>The brain map is a live, read-only 3D picture of what Slave really is and what it did. Every dot and line comes from a real file, log, service or model call. It sits on a private page, and a visitor sees real data, never a guess.</p>
   <div class="diagram">
-  <svg viewBox="0 0 900 300" role="img" aria-label="Brain map link growth and fade chart">
+  <svg viewBox="0 0 900 320" role="img" aria-label="Brain map groups and links diagram">
     <defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a2ff"/></marker>
-    <style>.g{stroke:#22313f;stroke-width:1}.lb{fill:#9db4c9;font:12px system-ui,sans-serif}.tt{fill:#efe6ff;font:600 14px system-ui,sans-serif}.pt{fill:#c9a2ff}.ln{stroke:#c9a2ff;stroke-width:2.5;fill:none}</style></defs>
-    <rect x="40" y="20" width="820" height="230" fill="#0f1821" rx="12"/>
-    <line class="g" x1="80" y1="220" x2="820" y2="220"/><line class="g" x1="80" y1="40" x2="80" y2="220"/>
-    <text class="lb" x="620" y="252">days unused</text><text class="lb" x="24" y="52">weight</text>
-    <line class="g" x1="80" y1="63" x2="820" y2="63" stroke-dasharray="4 5"/>
-    <polyline class="ln" points="80,63 180,63 250,81 320,99 390,117 460,135 530,153 600,171 670,171 820,171"/>
-    <circle class="pt" cx="180" cy="63" r="5"/><circle class="pt" cx="250" cy="81" r="5"/><circle class="pt" cx="390" cy="117" r="5"/><circle class="pt" cx="600" cy="171" r="5"/>
-    <text class="tt" x="220" y="48">Grace: 1 day at full</text>
-    <text class="lb" x="430" y="110">Then fades 0.10 a day</text>
-    <text class="lb" x="610" y="195">Floor 0.15, never removed</text>
-    <text class="lb" x="80" y="275">Each real use raises the level by 20% of the gap to full: 0.15 to 0.32 to 0.46 to 0.56 to 0.65 and up.</text>
+    <style>.lb{fill:#9db4c9;font:12px system-ui,sans-serif}.tt{fill:#efe6ff;font:600 14px system-ui,sans-serif}.pt{fill:#c9a2ff}.ln{stroke:#c9a2ff;stroke-width:2;fill:none;marker-end:url(#c)}.dim{stroke:#5c4b80;stroke-width:1;fill:none}</style></defs>
+    <rect x="20" y="20" width="860" height="280" fill="#0f1821" rx="14"/>
+    <circle cx="200" cy="120" r="62" fill="#152238" stroke="#2c4a6e"/><text class="tt" x="162" y="116">Models</text><text class="lb" x="150" y="134">stars, warm glow</text>
+    <circle cx="460" cy="120" r="62" fill="#162b24" stroke="#2c604c"/><text class="tt" x="418" y="116">Memory</text><text class="lb" x="408" y="134">files and facts</text>
+    <circle cx="720" cy="120" r="62" fill="#2a2138" stroke="#5c4b80"/><text class="tt" x="678" y="116">Services</text><text class="lb" x="666" y="134">timers and pages</text>
+    <circle cx="330" cy="238" r="52" fill="#2a2416" stroke="#6b5a2f"/><text class="tt" x="296" y="234">Commands</text><text class="lb" x="292" y="252">triangles</text>
+    <circle cx="590" cy="238" r="52" fill="#222a34" stroke="#41566d"/><text class="tt" x="560" y="234">Files</text><text class="lb" x="544" y="252">diamonds</text>
+    <path class="ln" d="M262 108 C320 78 384 78 398 104"/><text class="lb" x="298" y="74">real call</text>
+    <path class="ln" d="M522 122 C570 118 620 116 658 120"/><text class="lb" x="552" y="98">uses</text>
+    <path class="dim" d="M250 168 C280 190 300 204 310 216"/><text class="lb" x="222" y="202">met in a message</text>
+    <path class="ln" d="M382 226 C420 190 448 170 460 156"/><text class="lb" x="384" y="188">reads</text>
+    <path class="ln" d="M638 226 C650 190 662 164 680 152"/><text class="lb" x="640" y="194">links to</text>
+    <text class="lb" x="40" y="286">A pulse travels both ways along a real link when something runs.</text>
   </svg>
   </div>
   <div class="grid cards two">
-    <div class="card"><h3>Nodes</h3><p>One node is one real thing: a file, folder, code module, command, model, service, device or learned note. Shape shows the kind. Files are diamonds, folders are open folders, modules are rings with a solid core, commands are triangles, models are stars and services are plus signs. A node glows when it was used recently. Missing data says so plainly instead of a fake value.</p></div>
-    <div class="card"><h3>Links</h3><p>One link is one real pair that met in a real message, trace, model call, learned note or other real record. Each real pair has one weight stored in a link file with a use count, a last-use time and a recovery factor. A fresh pair starts at 1.0. Each real use adds 1 to the count and raises the factor by 20% of the gap to full. Unused links get one day of grace, then fade 0.10 a day down to a visible floor of 0.15. Links never vanish. Links keep their cluster colour and never go near black.</p></div>
-    <div class="card"><h3>Activity pulses</h3><p>When something runs, a signal travels along the real links. A strong link is thicker and brighter, and a pulse crosses a strong link in half the time. A status light moves faster as link weight rises from 1 to 10 to 100 or more. A model that is busy shows a small "busy N s" tag that counts up from the real start time and stops when the call ends.</p></div>
-    <div class="card"><h3>Model calls and services</h3><p>Every real model call writes a short busy marker with the model, role and process. The map links the model node to the Ollama service only while the model is loaded or busy and has real calls. A warm model with zero calls keeps only the loaded link. Unloaded and never-loaded models stay dim with no links. Files and modules used by a call show up through real trace hops and source scans.</p></div>
-    <div class="card"><h3>What the page shows</h3><p>The page draws the graph in WebGL with Three.js, bundled locally. Labels sit over the 3D view. Clicking a node opens a card with the real value, detail, path and links. A side feed shows recent events, and a group timeline shows a cluster's history. The view fits every point into the frame, including on a phone. The graph refreshes on a shared cache, and a light poll every 2 seconds carries only live values and a graph signature.</p></div>
-    <div class="card"><h3>Clusters and privacy</h3><p>Nodes are grouped into clusters such as identity, memory, models, services, music, mind, guards and survival. The map stays on the private home network. Guest requests get private clusters and path fields removed. The map never writes memory or files itself; it only reads real state. A reset clears learned map data, while an ordinary restart keeps stored links.</p></div>
+    <div class="card"><h3>What a node is</h3><p>One node is one real thing: a file, folder, code module, command, model, service, device, page or learned note. Shape shows the kind. Files are diamonds, folders are open folders, modules are rings with a solid core, commands are triangles, models are stars and services are plus signs. Files and folders come from real imports, real paths and the disk tree. A node glows when it was used recently. Missing data says so plainly instead of a fake value.</p></div>
+    <div class="card"><h3>Who builds the graph</h3><p>One server program runs the map page and its data. It reads real sources: the chat trace, memory and fact files, logs, workspace entries, real files, model use logs, systemd services, commands, devices, hearing logs, folder use and learned notes. Duplicate nodes for the same real path merge into one. A node or line whose source is gone is dropped. Another helper builds the layout, and the page draws it with Three.js WebGL, bundled locally.</p></div>
+    <div class="card"><h3>Clusters and lobes</h3><p>Nodes are grouped into clusters such as identity, memory, models, services, music, mind, guards and survival. Each cluster sits in its own part of 3D space, like a lobe. Nodes sit on a Fibonacci sphere inside their group. Groups that link to each other sit closer. The layout keeps the long shape of the brain instead of squeezing it into a ball. A cluster panel lists each group with a colour, a count and a signal number for the last minute; clicking a name flies the camera into that lobe.</p></div>
+    <div class="card"><h3>Links, weight, growth and fade</h3><p>One link is one real pair that met in a real message, call, learned note or other record. Each pair keeps one weight with a use count, a last-use time and a recovery factor. A fresh pair starts at 1.0. Each real use adds 1 to the count and raises the factor by 20% of the gap to full. Unused links get one day of grace, then fade 0.10 a day down to a visible floor of 0.15. Links never vanish, they keep their cluster colour and never go near black. Decay runs every minute and on each read. A strong link is thicker, brighter, and a pulse crosses it in half the time.</p></div>
+    <div class="card"><h3>Pulses and live activity</h3><p>When a job runs, a signal travels along the real links it uses, in both directions: from the model to the files and pages it touched, and from those back to the model. Every real model call writes a short busy marker with the model, role and process. A busy model shows a small "busy N s" tag that counts up from the real start time and stops when the call ends. A light poll every 2 seconds carries the live values and a graph signature; when the signature changes, the page asks for the full graph. A side feed lists recent real events.</p></div>
+    <div class="card"><h3>How a call draws its links</h3><p>A model node links to the Ollama service only while the model is loaded or busy and has real calls. A warm model with zero calls keeps only the loaded link; unloaded and never-loaded models stay dim with no links. Files and modules a call touched appear through real trace hops and source scans. A learned note makes one line from the notes store to the real file. A recall link or a real memory read adds its own kind of link. The node card shows the real value, detail, path and every link.</p></div>
+  </div>
+  <div class="card wide">
+    <h3>Controlling the view</h3>
+    <p><b>Drag</b> to rotate around the brain. <b>Right-drag or Shift-drag</b> pans. <b>Wheel</b> zooms toward the pointer and is smooth; pinch on a phone zooms too. <b>W A S D</b> or the arrow keys fly the camera forward, back, left and right, while <b>Q</b> and <b>E</b> move down and up. <b>Shift</b> flies faster and <b>Ctrl</b> gives fine slow control. <b>+</b> and <b>-</b> step the zoom, and <b>0</b> fits all points in view again. A single click on a node opens its card and highlights its links; the link is checked before a nearby node so a phone tap on a line opens the link box. The toolbar has zoom in and out, fly to Models, Reset view, Labels, Weights (show every real link and its weight), Folders, Full screen, Fit all, Fly mode, a link brightness choice (soft, normal, strong), hidden count, Drift (slow idle camera drift), and a search box with a kind filter. The view fits by projecting every real point into the frame, so it also fits on a phone. A hidden tab keeps its labels in place because the page places them on each poll too.</p>
   </div>
 </section>
 
 <section id="dashboard" class="wrap section">
   <h2>The dashboard and the RAM watcher</h2>
-  <p>The main dashboard is one local web page with cards. Each card reads a real source and answers card questions with a fixed command, not a model. A separate page watches RAM every minute and keeps a capped history.</p>
+  <p>The dashboard is one local web page with cards. Each card reads a real source and answers card questions with a fixed command, not a model. Cards refresh on their own timers, shown in each card head. A separate page watches RAM every minute and keeps a capped history.</p>
   <div class="grid cards">
-    <div class="card"><h3>Now card</h3><p>Load, memory, disk, sound, music, timers, phone, place, services, uptime and web in one glance.</p></div>
-    <div class="card"><h3>Weather and rain</h3><p>Current weather and rain from a real feed, with a short forecast and rain bars.</p></div>
-    <div class="card"><h3>Money and notes</h3><p>Today and month totals with entries, plus notes and small lists kept in plain Markdown files.</p></div>
-    <div class="card"><h3>Music</h3><p>What is playing, search, play and stop controls, mood and genre picks, and Slave's own studio status.</p></div>
-    <div class="card"><h3>Location and travel</h3><p>Newest location fix, map, distance walked, day track, next bus times and presence at home.</p></div>
-    <div class="card"><h3>Network and devices</h3><p>Home devices online, new devices, game servers, DNS filtering stats and controls, and the connection summary.</p></div>
-    <div class="card"><h3>Security</h3><p>Failed sign-ins, new listening ports, failed units and recent security events from local logs.</p></div>
-    <div class="card"><h3>System health</h3><p>CPU, temperature, memory, disk, battery, SSD wear and disk speed samples, plus history and open ports.</p></div>
-    <div class="card"><h3>Services, timers and models</h3><p>Service states, timers, loaded models, model use, updates and backups.</p></div>
-    <div class="card"><h3>Slave chat and brain</h3><p>A chat card with a page queue, an abilities view, a memory view, a learning panel and a brain map panel.</p></div>
+    <div class="card"><h3>Now card</h3><p>Heat, load, memory, disk, sound, music, timers, phone, phone place, services, uptime and web in one glance. Refreshes every 10 s. The heat value links to the temperature card and the phone value links to the location card. A warning line appears only when something is wrong.</p></div>
+    <div class="card"><h3>Server card (this laptop)</h3><p>CPU, memory, disk, battery, CPU and GPU temperature, SSD wear, disk speed, history and open ports. CPU and memory refresh every 10 s, temperatures every 5 s, disk speed every 10 s, SSD every 5 min. Each meter reads live system counters; the history card keeps a short chart updated every minute.</p></div>
+    <div class="card"><h3>Slave card (chat and mind)</h3><p>The chat box with Ask and Summary, a page queue of up to 20 messages, a presence light, a brain map link, the Live map and a memory view. Switches sit in one strip. The page shows learning scores, skill practice and the song log.</p></div>
+    <div class="card"><h3>Home card</h3><p>Network status, devices online, new devices, game servers, DNS filter stats and controls, and the private device list. Devices and network refresh every 60 s; DNS controls refresh on click and show a confirm step before changes.</p></div>
+    <div class="card"><h3>Money card</h3><p>Today total, count, grand total, recent entries and a small month view. The data is a local entry file; adding or deleting an entry writes one line, and the card reloads on change.</p></div>
+    <div class="card"><h3>Weather and rain cards</h3><p>Current place, temperature, condition, feels-like and wind, then a short forecast. The rain card shows today's rain in millimetres and a rain bar strip from the real feed. Weather refreshes with the stats every 10 s and rain every 60 s.</p></div>
+    <div class="card"><h3>Music card</h3><p>Now playing, play and stop, previous and next, a search box, a genre picker, a random pick and a mood row. Music status and now-playing refresh every 2 s. A click sends one real play command to the music app.</p></div>
+    <div class="card"><h3>Photos and webcam</h3><p>A webcam card shows the live state and takes a photo on request; the intruder card shows the newest motion photo with time and place. Both refresh every 60 s. Photos stay local and need Master.</p></div>
+    <div class="card"><h3>Location and GPS</h3><p>Map from local tiles, newest fix, distance today, travel rules, day tracks and next bus times. The location card refreshes every 60 s. Transport and trip cards update every minute.</p></div>
+    <div class="card"><h3>RAM and brain</h3><p>A RAM bar on the system card links to the RAM watcher page. Brain map and learning views open in their own read-only panels. Model use, updates, services, timers, backup and security cards read logs on their own timers.</p></div>
+  </div>
+  <div class="card wide">
+    <h3>Controls card and buttons</h3>
+    <p>The Controls card holds the sound volume slider, a Mute button with the real mute state, a sound output picker when more than one output exists, restart buttons for services, a Restart Slave button, a Laptop Reboot button with a two-step confirm, and a Screenshot button that shows a real picture in the card. It refreshes its state every 5 s. Volume and mute write the real sound sink; reboot and restart always ask for a confirm first.</p>
   </div>
   <div class="card wide">
     <h3>RAM watcher page</h3>
     <p>One sample a minute records real RAM total, used, available and cache, plus compressed swap in RAM (zram) and disk swap size and use. It groups memory by app: each Ollama model by name, the chat card, the dashboard, the brain map, the game servers, DNS filtering, backups and other apps, plus the top 8 processes. History is capped: 1-minute samples for 2 days, hourly averages for 30 days, then a daily average and daily maximum for up to 366 days. The page shows a RAM graph for 2 days, 30 days or all days, one bar per app, the top grower for the last hour, day and week in plain words with GiB and percent, the top processes, and swap or zram alerts. When zram or disk swap reaches 90%, it writes one alert line and names the process that grew most in the hour before. The page is read-only and private network only.</p>
   </div>
+</section>
+
+<section id="workshop" class="wrap section">
+  <h2>The workshop</h2>
+  <p>The workshop is Slave's own working folder on the laptop. It can make small things there without asking, like a practice program, a test, a note or an experiment. The folder has a hard limit of 4 GB, and the music folder counts toward the same limit. Slave can write, run and install small files and scripts there, make sub-folders and delete its own files. It may not touch sound, may not use the shell or network to attack anything, and may not use version or secret folders. Anything outside the workshop needs Master's yes. If a write would pass the 4 GB cap, it is refused before it happens.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Folder</th><th>What lives there</th></tr></thead>
+    <tbody>
+      <tr><td><code>mind-work</code></td><td>Practice of its own thoughts: small reasoning exercises, opinions with evidence and ponder drafts.</td></tr>
+      <tr><td><code>skill-practice</code> and <code>skill-ideas</code></td><td>Skill practice runs and saved next-skill ideas across its interest fields.</td></tr>
+      <tr><td><code>tests-full-*</code></td><td>Full self-test runs. Each run makes its own dated folder with the real output.</td></tr>
+      <tr><td><code>self-code</code></td><td>Self-code work: proposals, small experiments and review notes. Live code is never changed from here without Master's yes.</td></tr>
+      <tr><td><code>code-lab</code></td><td>Code lab tasks. Each task gets a dated folder with a small Python program, a unittest and the real test output.</td></tr>
+      <tr><td><code>notes</code>, <code>memory</code>, <code>logs</code></td><td>Working notes, memory scratch copies and its own job logs.</td></tr>
+      <tr><td><code>videos</code></td><td>Offline music loops and video exports made from its songs and art.</td></tr>
+      <tr><td><code>slave-usb</code></td><td>A self-contained USB kit: the small start scripts and checks to bring a blank copy up.</td></tr>
+      <tr><td><code>ctrl-v-music-site</code></td><td>A local copy of the music site used by the publisher to add cards and check the live page; a dated backup sits beside it.</td></tr>
+      <tr><td><code>small-jobs</code></td><td>Short safe background jobs and their results.</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <section id="commands" class="wrap section">
@@ -223,78 +256,141 @@
     <span><span class="badge">Signed-in user</span> the owner's session, not a guest</span>
   </div>
   <div id="cmd-root"><noscript><p>Turn on JavaScript to see the command tables. The rest of this page works without it.</p></noscript></div>
+  <h3 id="timeline">What it does by itself: a day in order</h3>
+  <p>Timers run these jobs without a chat message. All use local code and local models. The list here is the real timer list on the laptop.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Time</th><th>Job</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Every minute</td><td>RAM watcher</td><td>Takes one memory sample and updates the RAM history. Triggers one swap alert if zram or disk swap reaches 90%.</td></tr>
+      <tr><td>Every minute</td><td>Brain link decay</td><td>Fades unused brain map link weights by the real day rule and saves the link file.</td></tr>
+      <tr><td>Every minute</td><td>Map watchdog</td><td>Checks that the brain map page answers and restarts it if it is down.</td></tr>
+      <tr><td>Every 60 s</td><td>Voxel deploy</td><td>Checks the voxel game project and deploys a changed safe copy. A dev copy has its own faster timer.</td></tr>
+      <tr><td>Every 60 s</td><td>Keep-alive</td><td>Keeps the laptop awake: blocks sleep, arms a wake alarm and logs power events. A boot hook verifies services and says "I am back up" once per boot.</td></tr>
+      <tr><td>Every 10 min</td><td>Service guard</td><td>Checks the main services every 10 minutes and restarts a down one. A change or failure goes to the phone in one line.</td></tr>
+      <tr><td>Every 10 min</td><td>Voxel log rotation</td><td>Rotates game logs so they do not grow without limit.</td></tr>
+      <tr><td>03:20</td><td>Brain backup</td><td>Backs up the brain and memory files into a dated folder and zip, with a readable backup card. Keeps the newest two regular backups.</td></tr>
+      <tr><td>03:30</td><td>Brain link log</td><td>Writes one line of brain map link totals for history.</td></tr>
+      <tr><td>03:40</td><td>Self audit</td><td>Runs the full audit: services, ports, protected manifest, latest backup, tests, disk, temperature, RAM, loaded models and a secret scan. Saves one pass or fail line.</td></tr>
+      <tr><td>04:00</td><td>Nightly review</td><td>Reads that day's chat and writes at most one style line and a few dated facts. A style rule needs two different days to be kept.</td></tr>
+      <tr><td>05:00</td><td>Self work</td><td>Free-time work: pondering, small research, ambitions and safe background jobs. Low CPU and low priority; quiet hours still hold sound and phone lines.</td></tr>
+      <tr><td>06:15, 06:45, 12:00</td><td>Daily songs</td><td>Makes at least two new songs a day, retries a failed song with new seeds, scores it and publishes finished songs to the music page and radio site. Song one uses Master's ratings; song two is freely chosen with no repeats.</td></tr>
+      <tr><td>07:00</td><td>Own score</td><td>Checks its own daily scores and skill state and writes the daily line.</td></tr>
+      <tr><td>15:00</td><td>Learning test</td><td>Answers 10 questions from its own brain, checks them against real truth, saves a score and moves the difficulty level up or down after two strong or weak runs.</td></tr>
+      <tr><td>Sunday 07:10</td><td>Weekly publish</td><td>Publishes the week's new songs and refreshes the studio page, as a safety net behind the normal publish step.</td></tr>
+      <tr><td>Sunday 18:00</td><td>Skill practice</td><td>Practises a skill from its interest fields: coding, ethical hacking, AI, IT systems and robotics.</td></tr>
+      <tr><td>Sunday 20:00</td><td>Weekly review</td><td>Reads the last 7 days and saves small rules from repeated questions, mistakes and corrections.</td></tr>
+      <tr><td>1st of month, 03:40</td><td>Monthly brain report</td><td>Writes a monthly report of memory, links, learning and map growth, and runs the model benchmark.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="card wide">
+    <h3>Quiet hours and automatic lines</h3>
+    <p>Quiet hours run from 22:00 to 09:00. During them, automatic lines, greetings and automatic alerts stay silent, and background jobs hold sound and phone messages until the morning. Master's own ask always answers, at any hour. Music follows the play command and the mute only. The voice switch controls spoken answers and never blocks music.</p>
+  </div>
 </section>
 
 <section id="music" class="wrap section">
   <h2>Music: how Slave writes, scores and publishes a song</h2>
-  <p>Slave makes its own original songs from code. It does not call a cloud music service. Every song is built from a deterministic plan in Python using NumPy and a chip sound engine: pulse, triangle, noise, FM and saw voices, plus chip drums.</p>
-  <div class="diagram">
-  <svg viewBox="0 0 900 170" role="img" aria-label="Song pipeline diagram">
-    <defs><marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffd27c"/></marker>
-    <style>.bx{fill:#261f10;stroke:#5b4820;rx:10}.t{fill:#fff3dc;font:600 13px system-ui,sans-serif}.s{fill:#d9c49a;font:11px system-ui,sans-serif}.ln{stroke:#ffd27c;stroke-width:2;fill:none;marker-end:url(#d)}</style></defs>
-    <rect class="bx" x="10" y="50" width="140" height="70"/><text class="t" x="22" y="78">Pick genre</text><text class="s" x="22" y="98">30 chip genres</text>
-    <rect class="bx" x="180" y="50" width="140" height="70"/><text class="t" x="192" y="78">Plan choices</text><text class="s" x="192" y="98">key, tempo, mood</text>
-    <rect class="bx" x="350" y="50" width="140" height="70"/><text class="t" x="362" y="78">Render audio</text><text class="s" x="362" y="98">WAV, MP3, FLAC</text>
-    <rect class="bx" x="520" y="50" width="140" height="70"/><text class="t" x="532" y="78">Score + check</text><text class="s" x="532" y="98">judge, 6 checks</text>
-    <rect class="bx" x="690" y="50" width="140" height="70"/><text class="t" x="702" y="78">Publish</text><text class="s" x="702" y="98">music page card</text>
-    <path class="ln" d="M150 85 L178 85"/><path class="ln" d="M320 85 L348 85"/><path class="ln" d="M490 85 L518 85"/><path class="ln" d="M660 85 L688 85"/>
-  </svg>
+  <p>Slave makes its own original songs from code. It does not call a cloud music service. Every song is built from a deterministic plan in Python with a chip sound engine: pulse, triangle, noise, FM and saw voices, plus chip drums.</p>
+  <div class="listen">
+    <h3>Listen to it</h3>
+    <p><a href="https://zakker111.github.io/ctrl-v-music/" target="_blank" rel="noopener">CTRL-C music page</a> — the public song wall: every published Slave song with a card, audio file and details.</p>
+    <p><a href="https://ctrl-v-night-sauna-radio-tu0f22.freebuff.site/" target="_blank" rel="noopener">Night Sauna Radio</a> — the sauna radio page: the same songs played as a live radio rotation with its own player.</p>
   </div>
   <div class="grid cards two">
     <div class="card"><h3>What a song is made of</h3><p>A plan picks a genre, tempo, key and scale, drum feel, lead sound, chord style, bass line, arpeggio, structure, length and mood. It can mix ideas such as a fast genre with a dark scale, a heavy bass, or two feels in one song. The rendered file has an intro, sections with roles such as lead, answer and contrast, and an ending. A sidecar file stores every choice. The output is WAV 24-bit, MP3 320, FLAC and MIDI.</p></div>
     <div class="card"><h3>Thirty chip genres</h3><p>Genres include arcade chase, boss fight, platformer happy, racing fast, RPG town, RPG battle, dungeon dark, space shooter, puzzle calm, funk chip, jazz chip, blues chip, metal chip, drum and bass chip, breakbeat, house chip, techno chip, eurodance chip, dub chip, reggae chip, latin chip, eastern scale chip, waltz, ballad, march, sea shanty, western, horror, trap and drill. Slave picks its own genre and avoids repeating the last one, yesterday's one, or overusing one genre.</p></div>
     <div class="card"><h3>Voice in songs</h3><p>The music engine also has a code-made formant voice for wordless singing. A song can use it instead of a lead instrument. The voice is built with math, not samples from people or a cloud service. The same formant engine is the default speaking voice.</p></div>
     <div class="card"><h3>Scoring and checks</h3><p>A local model judges each song from 0 to 100. A take under 62 is retried with a fresh seed. Six studio checks test loudness, clipping, silence, length, structure and file output. Master can rate songs from 1 to 5, and those ratings guide what Slave makes next.</p></div>
-    <div class="card"><h3>Publishing to CTRL-C</h3><p>Finished songs are copied to the public CTRL-C music site (<a href="https://zakker111.github.io/ctrl-v-music/" rel="noopener">zakker111.github.io/ctrl-v-music</a>) as an audio file plus a card with title, style, date, tempo, key, length and size. The publisher adds the card to the page, commits, pushes, and checks that the live audio link answers. A failed publish keeps the song safe on disk and retries once on the next day. A catch-up check also scans finished songs so the newest ones always reach the live page.</p></div>
-    <div class="card"><h3>Unique song names and the sauna radio site</h3><p>Before a song is named, Slave checks local titles and the titles already on the published page. If a name is taken, it adds a number: NAME 2, NAME 3, and so on. The same recording under another name is skipped. The Night Sauna Radio site is a separate public static site that plays the same published songs on a radio rotation. It is a small worker page with its own player and a streaming route that forwards to the CTRL-C audio host. Its rotation favours the best-rated songs and uses the same pictures and loops made for the songs.</p></div>
+    <div class="card"><h3>Publishing to CTRL-C</h3><p>Finished songs are copied to the public <a href="https://zakker111.github.io/ctrl-v-music/" target="_blank" rel="noopener">CTRL-C music page</a> as an audio file plus a card with title, style, date, tempo, key, length and size. The publisher adds the card, commits, pushes and checks that the live audio link answers. A failed publish keeps the song safe on disk and retries once next day. A catch-up check scans finished songs so the newest ones always reach the live page.</p></div>
+    <div class="card"><h3>Unique names and the sauna radio site</h3><p>Before a song is named, Slave checks local titles and titles already on the published page. If a name is taken, it adds a number: NAME 2, NAME 3, and so on. The same recording under another name is skipped. <a href="https://ctrl-v-night-sauna-radio-tu0f22.freebuff.site/" target="_blank" rel="noopener">Night Sauna Radio</a> is a separate public page that plays the same published songs on a rotation. It is a small worker page with its own player and a streaming route that forwards to the music audio host. Its rotation favours the best-rated songs and uses the same pictures and loops made for the songs.</p></div>
   </div>
 </section>
 
 <section id="voice" class="wrap section">
   <h2>Voice and sound</h2>
   <div class="grid cards two">
-    <div class="card"><h3>The robot voice</h3><p>Spoken answers use a local voice made in code. The default formant voice runs at 48 kHz mono, built with NumPy and SciPy. It has a slow, deep, drawn-out sound with clear vowels and light echo. A third path is a natural local voice if selected. All sound is played locally through the laptop speaker. Nothing goes to a cloud service. Spoken text and the card text are the same answer: the voice reads the reply after it is made, so they stay in sync.</p></div>
-    <div class="card"><h3>The mute lock</h3><p>Only Master may mute or unmute, by chat, the dashboard, the home controls or a physical key on the laptop. The real speaker state is written first, then the lock file, and the change is read back. If the write fails, it rolls back. A Master change is final across replies, reloads, restarts, timers and quiet hours. Other parts of Slave, models, timers and guests can never unmute or mute. Unmute restores the saved volume, capped at 60%.</p></div>
+    <div class="card"><h3>The robot voice</h3><p>Spoken answers use a local voice made in code. The default formant voice runs at 48 kHz mono, built with NumPy and SciPy. It has a slow, deep, drawn-out sound with clear vowels and light echo. A natural local voice can be chosen instead. All sound plays through the laptop speaker. Nothing goes to a cloud service. Spoken text and card text are the same answer: the voice reads the reply after it is made, so they stay in sync.</p></div>
+    <div class="card"><h3>Hearing</h3><p>Hearing is off by default and turned on by the owner on the chat page. It uses a local speech-to-text model with a smaller fallback. Heard lines can be shown on the page, copied, and used to learn typo and word corrections. The whole hearing path stays on the laptop.</p></div>
+    <div class="card"><h3>The mute lock</h3><p>Only Master may mute or unmute, by chat, the dashboard, the controls or a physical key on the laptop. The real speaker state is written first, then the lock file, and the change is read back. If the write fails, it rolls back. A Master change is final across replies, reloads, restarts, timers and quiet hours. Other parts of Slave, models, timers and guests can never mute or unmute. Unmute restores the saved volume, capped at 60%.</p></div>
     <div class="card"><h3>Quiet hours</h3><p>Quiet hours run from 22:00 to 09:00. Automatic lines, greetings and automatic alerts are held silent during them. The owner's own ask always answers. Music follows the play command and the mute only. The voice switch controls spoken answers and never blocks music.</p></div>
-    <div class="card"><h3>Hearing</h3><p>Hearing is off by default and turned on by the owner. It uses a local speech-to-text model with a smaller fallback. Hearing can learn typo and word corrections over time. The whole hearing path stays on the laptop.</p></div>
   </div>
 </section>
 
-<section id="safety" class="wrap section">
-  <h2>Safety and limits</h2>
+<section id="every" class="wrap section">
+  <h2>Everything else</h2>
   <div class="grid cards two">
-    <div class="card"><h3>Master only actions</h3><p>Many actions are Master only: mute and unmute, hearing, screenshots and webcam, browser close, opening links, memory edits, facts, notes writes, backups, restore, audits, reset, coding, learning tests and service control. When a guest asks for one, it gets a plain refusal line and nothing changes.</p></div>
-    <div class="card"><h3>Guests</h3><p>A guest on the local chat page gets music and chat only. Guests are refused all file, list and search commands. Guests get no private feed data, no memory and no brain map private clusters. Guest mode fails closed if the guest state cannot be read.</p></div>
-    <div class="card"><h3>Command limits</h3><p>The fixed command runner has a 10 second timeout, or 30 seconds for music play, a 4,000 character cap, one command at a time, two command steps per question, and no shell. A busy lock waits up to 10 seconds, then answers with a retry status. File tools stay inside the chat folder and refuse protected folders. Machine file reads are read-only for Master and never send file contents to the internet.</p></div>
-    <div class="card"><h3>Secrets</h3><p>Passwords, keys, tokens and private keys are masked before any log, history, brain map, memory or voice record. Secrets are never indexed for memory search. Private addresses and names are not written into public pages. Web lookup and search refuse private data before any query. Ollama listens on localhost only.</p></div>
-    <div class="card"><h3>Private network only</h3><p>The dashboard, phone page, brain map and RAM watcher bind only to the home network and a private tailnet. There is no public link and no router port forward. A temporary read-only map link can be opened by Master for 60 minutes, and it closes by itself. No cloud AI is used for chat.</p></div>
-    <div class="card"><h3>Protected files and state</h3><p>Sound state files are protected from reset, nuke, delete and restore. Core music code and tests are protected by a checksum manifest. The delete guard refuses protected files. A reset backs up the brain first, then clears learned memory, while notes, diary, money, timers and protected files stay.</p></div>
+    <div class="card"><h3>Memory and diary</h3><p>The memory file, topic facts, pinned facts and the archive hold what Slave knows. A separate diary keeps dated short entries about the day. Every memory line can be searched by meaning. Example: say "remember this: I like black coffee" and it saves one dated line and pins it.</p></div>
+    <div class="card"><h3>Notes and lists</h3><p>Notes and shopping lists live in plain Markdown files, newest item last. Plain words work with no model: write this down, note that, add milk to my list, what is on my list, delete milk from my list. Example: "add bread to my shopping list".</p></div>
+    <div class="card"><h3>Money</h3><p>A small local ledger keeps entries with date, amount and note. Today total, month total and the last entries show on the card. Example: "I spent 5 euros on lunch" adds one entry; "how much did I spend today" answers from the ledger.</p></div>
+    <div class="card"><h3>Photos and webcam</h3><p>A webcam page shows the camera state and can take one photo on request. Photos stay local. The webcam switch and the photo command need Master. Example: say "take a photo" and one picture is saved and shown in the card.</p></div>
+    <div class="card"><h3>The intruder page</h3><p>A small camera watcher saves a photo when it sees motion and notes the time, with the nearest known place if one is fresh. The page shows the newest photo and a history. It stays on the private network. Example: ask "was anyone here" and Slave gives the newest photo time and place.</p></div>
+    <div class="card"><h3>The GPS page</h3><p>The phone sends its own location to the laptop while a location share is on. One page shows the newest place, the walk distance today and day tracks on a local map. Tiles are cached locally. Travel cards group the day into walking, riding and stops. Example: "where am I" gives the newest fix and its age.</p></div>
+    <div class="card"><h3>Pi-hole DNS</h3><p>A local DNS filter blocks ad and tracker domains for the whole home network. The card shows total queries, blocked count, percent, a small chart, top domains and clients, and has block and allow buttons with a confirm step. Example: "block ads.example" adds one blocked domain.</p></div>
+    <div class="card"><h3>The voxel game</h3><p>Two small voxel game servers run on the laptop, a main and a dev copy. The card shows how many servers are online and how many players are on. A deploy timer updates a changed copy safely. Example: "are the game servers up" answers with real server state.</p></div>
+    <div class="card"><h3>Backups and restore</h3><p>A full backup is staged into a dated folder, verified, zipped and verified again. It includes the protected vault and the local models, with a readable card inside. A restore asks for a confirm and checks key files first. A known-good code snapshot can be restored the same way. Example: ask "backup everything" and get one verified zip name.</p></div>
+    <div class="card"><h3>Versioning and tests</h3><p>A version file holds the running number. Each code change bumps it and adds one changelog entry with the reason and the files touched. The version answer warns if a source file is newer than the build. A protected checksum manifest covers core files and tests, and a delete guard refuses protected files. Many focused test files check routing, memory, voice, mute, music, safety, backups and commands.</p></div>
+    <div class="card"><h3>Self-improvement</h3><p>Slave keeps lessons from mistakes, practises skills by interest field, ponders its own topics, sets dated ambitions, and runs a code lab. It also writes small code proposals for its own weak spots; Master says yes or no before any live change. Example: "practice a skill" runs one skill task in the workshop and saves the marks.</p></div>
+    <div class="card"><h3>Pondering and self-coding</h3><p>Free time lets Slave think about coding, ethical hacking, AI, IT systems, robotics and its owner. It asks local models for ideas, keeps thoughts and opinions with their evidence, and can drop them. Code lab writes a small program and a unittest, runs the test, and refuses anything that touches the shell, network, private files or the live service. Example: "code this: reverse a string" returns a small tested program.</p></div>
+    <div class="card"><h3>Helper pages</h3><p>Each helper page (DNS filter, game, map, camera) runs as its own small local server with its own health line. They bind only to private addresses and refuse public binds. A watchdog restarts the brain map page if it stops answering; the service guard covers the rest.</p></div>
+    <div class="card"><h3>Safety rules in one place</h3><p>Master-only actions are refused to guests with one plain line and no change. Guests get music and chat only, no memory, files or private pages. The mute lock is final for Master. Secrets are masked before any log, memory, map or voice record and never leave the laptop. Reset and nuke back up first; sound state files and protected music code survive them.</p></div>
   </div>
+</section>
+
+<section id="control" class="wrap section">
+  <h2>Control it from anywhere</h2>
+  <p>Master talks to Slave from the laptop and from a phone. The phone joins a private encrypted network that connects only the owner's own devices. Pages are never opened on the open internet, and there is no router port forward. A guest can be given the chat page in guest mode: music and chat only, no private data.</p>
+  <div class="grid cards two">
+    <div class="card"><h3>How Master mode works</h3><p>The chat page decides who is asking. A request from the private home network or the owner's private phone link is the owner's session and gets Master commands. Guest mode is a separate state: it fails closed if it cannot be read, and private pages, memory, files and data refuse it. Master can also open a temporary read-only map link for 60 minutes; it closes by itself and shows only the public view.</p></div>
+    <div class="card"><h3>The chat page</h3><p>The page has Ask (send a question or command) and Summary (a short summary of live dashboard facts). A queue sends one question at a time in order; a reload clears the queue, and the cap is 20. The input has Send and Clear. A presence dot shows when Slave is reachable, and a link opens the live brain map. Heard lines appear below when hearing is on.</p></div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Switch or button</th><th>What it does</th><th>Who needs to be</th></tr></thead>
+    <tbody>
+      <tr><td>Voice</td><td>Turns spoken answers on or off. Voice off means text only and counts as Master's mute. It never blocks music.</td><td>Master</td></tr>
+      <tr><td>Webcam</td><td>Allows the webcam photo page to take one picture on request.</td><td>Master</td></tr>
+      <tr><td>Voice test</td><td>Records five short clips of Master's voice so Slave can learn his voice profile. Takes about 30 seconds.</td><td>Master</td></tr>
+      <tr><td>Ponder model</td><td>Turns live pondering on or off. On starts one real background thought now.</td><td>Master</td></tr>
+      <tr><td>Self-coding</td><td>Turns safe self-coding proposals on or off. Proposals still need a yes.</td><td>Master</td></tr>
+      <tr><td>Small jobs</td><td>Allows short safe background jobs in the workshop.</td><td>Master</td></tr>
+      <tr><td>Smart idle</td><td>Lets the idle gate decide when free-time work may run, using real load and quiet hours.</td><td>Master</td></tr>
+      <tr><td>Phone level</td><td>Three choices: all (every phone ping), important (urgent, timers, daily and asked), off (no pings).</td><td>Master</td></tr>
+      <tr><td>Commands</td><td>Lets fixed commands run before the model. Off sends more to chat.</td><td>Master</td></tr>
+      <tr><td>Override</td><td>Master override for a doubtful reading while testing phrasing.</td><td>Master</td></tr>
+      <tr><td>Hearing</td><td>Turns local listening on or off with a yes or no step. Hearing stays as Master leaves it.</td><td>Master</td></tr>
+      <tr><td>Warm up</td><td>Sends a small "hi" to load the brain model before a long question.</td><td>Any user</td></tr>
+      <tr><td>Commands list</td><td>Opens the full command list with a search box and a close button.</td><td>Any user</td></tr>
+      <tr><td>Restore everything</td><td>Runs the full restore from the newest full backup after a confirm.</td><td>Master</td></tr>
+      <tr><td>Dashboard Controls</td><td>Volume slider, Mute button, sound output picker, restart service buttons, Restart Slave, Laptop Reboot with confirm, and Screenshot. Every change refreshes its real state.</td><td>Master</td></tr>
+      <tr><td>Dashboard cards</td><td>Each card folds open or shut, can be collapsed or expanded all at once, and Reset layout puts every card back to its default place and size.</td><td>Any user</td></tr>
+    </tbody>
+  </table></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Dashboard card</th><th>Real data behind it</th><th>Refresh</th><th>What a click does</th></tr></thead>
+    <tbody>
+      <tr><td>Now</td><td>Live CPU heat, load, memory, disk, sound, music, timer count, phone state, phone place, service count, uptime and web status from the same local readings as the detailed cards.</td><td>10 s</td><td>Heat opens the temperature card; phone opens the location card.</td></tr>
+      <tr><td>Server</td><td>CPU and memory counters, disk free, battery, CPU and GPU temperatures from system sensors, SSD wear from drive health, disk speed samples, open ports, and a short history chart.</td><td>5 s to 5 min</td><td>Folds open for details; readings are live numbers only.</td></tr>
+      <tr><td>Slave</td><td>The chat reply stream, queue state, presence heartbeat, abilities head, memory and learning panels, skill state and song log.</td><td>On send and on poll</td><td>Send asks, Clear clears history and queue, switches flip one real state.</td></tr>
+      <tr><td>Home</td><td>Network status, online device scan, new devices, game server test, DNS filter stats and private device list.</td><td>10 s and 60 s</td><td>Block or allow a domain with a confirm; scans run on timer.</td></tr>
+      <tr><td>Money</td><td>A local entry file with amount, time and note plus a month view.</td><td>On change</td><td>Add or delete one entry.</td></tr>
+      <tr><td>Weather and rain</td><td>A real forecast feed for the newest known place, with today's rain and a short forecast.</td><td>10 s and 60 s</td><td>Opens the rain strip and forecast details.</td></tr>
+      <tr><td>Music</td><td>Now playing and player state from the music app, plus the local library and genre lists.</td><td>2 s</td><td>Play, stop, next, previous, search, random and genre buttons send one play command.</td></tr>
+      <tr><td>Photos and webcam</td><td>Webcam state and the newest motion photo with time and place note.</td><td>60 s</td><td>Take one webcam photo with Master's switch on.</td></tr>
+      <tr><td>Location and travel</td><td>Newest phone fix, distance walked, day tracks, local map tiles and next departures.</td><td>60 s</td><td>Pick a day for tracks or choose a route for departures.</td></tr>
+      <tr><td>RAM and brain</td><td>RAM summary from system counters, loaded models and model use, the brain map view and the learning panel.</td><td>10 s and live poll</td><td>Opens the RAM watcher page, the brain map or a node card.</td></tr>
+      <tr><td>Controls and security</td><td>Sound sink state, service states, security events from local logs, updates, timers and backups.</td><td>5 s and 10 s</td><td>Volume, mute, restart, reboot confirm and screenshot.</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <section id="alone" class="wrap section">
   <h2>What Slave does on its own</h2>
-  <p>Timers run jobs without a chat message. All of them use local code and local models. Quiet hours still apply to sound and alerts.</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>When</th><th>What it does</th></tr></thead>
-    <tbody>
-      <tr><td>Every minute</td><td>RAM watcher takes one sample; link decay updates brain map weights; service and map watchdogs check health.</td></tr>
-      <tr><td>06:15, 06:45 and 12:00</td><td>Daily songs. Makes at least two new songs a day, retries failures with new seeds, scores them, and publishes finished songs. Song one leans on Master's ratings and taste; song two is freely chosen by Slave from any genre, with no repeats.</td></tr>
-      <tr><td>03:20 and 03:30</td><td>Brain backup and the brain link log.</td></tr>
-      <tr><td>03:40</td><td>Full self audit: services, ports, protected manifest, latest backup, tests, disk, temperature, RAM, loaded models and a secret scan.</td></tr>
-      <tr><td>04:00</td><td>Nightly review writes at most one style line and a few dated facts from that day's chat.</td></tr>
-      <tr><td>05:00</td><td>Self-work: pondering, small research, ambitions and safe background work, held to low CPU and quiet when needed.</td></tr>
-      <tr><td>07:00</td><td>Daily score and skill checks.</td></tr>
-      <tr><td>15:00</td><td>Learning test: 10 questions from its own brain, checked against real truth, with a score and a difficulty level that moves up or down after two strong or weak runs.</td></tr>
-      <tr><td>Sunday 07:10</td><td>Weekly publish of the week's new songs and a refresh of the music and studio pages.</td></tr>
-      <tr><td>Sunday 18:00</td><td>Skill practice by interest field: coding, ethical hacking, AI, IT systems and robotics.</td></tr>
-      <tr><td>Sunday 20:00</td><td>Weekly review of the last 7 days. Saves small rules from repeated questions, mistakes and corrections.</td></tr>
-      <tr><td>Monthly</td><td>Monthly brain report and benchmark.</td></tr>
-    </tbody>
-  </table></div>
   <div class="grid cards two">
-    <div class="card"><h3>Pondering</h3><p>Slave has its own interests: coding, ethical hacking, AI, IT systems, robotics, and its owner. In free time it thinks about these, asks local models for ideas, saves short thoughts and opinions with their evidence, and can drop them later. It has dated ambitions and a current goal. Ambition steps and ponders stay low priority.</p></div>
-    <div class="card"><h3>Self-coding and code lab</h3><p>Code lab writes a small Python program and a unittest on request, then runs the test in a separate folder. It never changes live code by itself without a proposal and a yes from Master. When a test shows missing knowledge, it may read one public page as data. It refuses imports and calls that can touch the shell, the network, private files or the live service. A failed test goes back to the model once with the real output. It also keeps a workspace, study notes and skill practice.</p></div>
+    <div class="card"><h3>Daily songs</h3><p>At 06:15, 06:45 and 12:00 it makes at least two new songs a day, retries failures with new seeds, scores them, checks them and publishes finished songs. Song one follows Master's ratings and taste; song two is freely chosen from any genre with no repeats.</p></div>
+    <div class="card"><h3>Pondering</h3><p>In free time it thinks about its own interests, asks local models for ideas, saves short thoughts and opinions with their evidence, and can drop them later. It has dated ambitions and a current goal. Ambition steps stay low priority.</p></div>
+    <div class="card"><h3>Self-coding and code lab</h3><p>Code lab writes a small Python program and a unittest on request and runs the test in a separate folder. It never changes live code by itself without a proposal and a yes from Master. When a test shows missing knowledge, it may read one public page as data. It refuses imports and calls that can touch the shell, the network, private files or the live service.</p></div>
+    <div class="card"><h3>Learning test and skills</h3><p>At 15:00 it answers 10 questions from its own brain, checked against real truth: exact tokens, a real code run, a real source fetch or a small judge model. It saves a score and moves its difficulty up or down after two strong or weak runs. On Sunday evening it practises one skill from its interest fields.</p></div>
+    <div class="card"><h3>Nightly and weekly review</h3><p>At 04:00 it reads only that day's chat and saves at most one style line and a few dated facts. On Sunday at 20:00 it reads the last 7 days and saves small rules from repeated questions, mistakes and corrections.</p></div>
+    <div class="card"><h3>Audit, backup and watchdogs</h3><p>At 03:20 it backs up the brain; at 03:40 it audits itself end to end. Every minute the RAM watcher samples memory and the map watchdog checks the map page. Every 10 minutes the service guard checks services. Every boot it says "I am back up" with the real version.</p></div>
   </div>
 </section>
 
@@ -302,12 +398,53 @@
   <h2>How it is built: a short deep dive</h2>
   <div class="grid cards two">
     <div class="card"><h3>Services and timers</h3><p>Most of Slave is Python with the standard library. A local web server serves the chat card and API, another serves the brain map, another serves the RAM watcher, and small helpers cover the phone page, hearing, music and timers. Background work runs as systemd user services and timers with clear schedules and logs. A service guard checks every 10 minutes and restarts a down service. A boot check verifies services, writes one memory line and sends one "I am back up" message with the real version.</p></div>
-    <div class="card"><h3>Local network only design</h3><p>Every web page binds only to private network addresses. Ollama listens on 127.0.0.1 only. The phone page and dashboard work on the home network and the private tailnet. Public exposure is off by default. The only public things are the deliberately published music site and radio site. The brain map can be opened read-only for a short timed window by Master only.</p></div>
+    <div class="card"><h3>Local network only design</h3><p>Every web page binds only to private network addresses. Ollama listens on 127.0.0.1 only. The phone page and dashboard work on the home network and the private tailnet. Public exposure is off by default. The only public things are the deliberately published music page and radio page. The brain map can be opened read-only for a short timed window by Master only.</p></div>
     <div class="card"><h3>Backups and recovery</h3><p>A full backup is staged into a dated folder, verified, zipped and verified again. It includes the protected vault and the local models, with a readable card inside. A keep-alive layer blocks sleep while Slave runs, uses a wake alarm and logs power events. A known-good code snapshot can be restored after a confirm step. Restores are proven in a safe temporary copy first.</p></div>
-    <div class="card"><h3>Versioning and tests</h3><p>A VERSION file holds the running number. Each code change bumps it and adds one CHANGELOG entry with the reason and the files touched. A version command answers with the new number and warns if a source file is newer than the build. A protected checksum manifest covers core files and tests; a changed protected file requires a manifest rebuild in the same job. Many focused test files check routing, memory, voice, mute, music, safety, backups and commands, and the full suite runs in the audit.</p></div>
+    <div class="card"><h3>Versioning and tests</h3><p>A version file holds the running number. Each code change bumps it and adds one changelog entry with the reason and the files touched. The version command answers with the new number and warns if a source file is newer than the build. A protected checksum manifest covers core files and tests; a changed protected file requires a manifest rebuild in the same job. Many focused test files check routing, memory, voice, mute, music, safety, backups and commands, and the full suite runs in the audit.</p></div>
     <div class="card"><h3>One command source</h3><p>One YAML file is the only command list. The chat page, the help answer and the command docs are all built from it. Each command carries its phrases, kind (read or change), group, description, example and who may run it. There is no second hand-kept list in a page or in code.</p></div>
     <div class="card"><h3>Fast answers</h3><p>Small models get a compact prompt: a short head, six memory lines and one rule line. The big model gets the full head and full rules. Prompts and config files are cached until their file changes. A repeat question is served from a 60 second cache. Two models can give a second opinion with one line on where they differ.</p></div>
   </div>
+</section>
+
+<section id="faq" class="wrap section">
+  <h2>Questions people ask</h2>
+  <details><summary>Does Slave use the internet or a cloud AI?</summary><p>No cloud AI. Chat runs on local models on the laptop. It does use the internet for real things Master asks for, such as news feeds, Wikipedia, web search, weather and music search. Private data is refused before any web query.</p></details>
+  <details><summary>Can a guest use it?</summary><p>A guest can get music and chat only. Guests are refused private pages, memory, files, list and search commands. Guest mode fails closed if the state cannot be read.</p></details>
+  <details><summary>Can anyone reach the pages from the open internet?</summary><p>No. Pages bind only to private network addresses and the owner's private phone link. Only the music page and the radio page are public, and they hold only published songs. A temporary read-only map link can be opened by Master for 60 minutes.</p></details>
+  <details><summary>Where does memory live and how big is it?</summary><p>In plain files on the laptop. The main memory file has a 128 KB cap; older lines move to an archive instead of being deleted. Pinned facts stay outside the cap. Topic facts live in small files. Meaning search uses a local embedding model.</p></details>
+  <details><summary>What does the brain map show?</summary><p>Real files, folders, modules, commands, models, services, devices and learned notes as nodes. Links are real pairs that met in real messages or calls. Weights grow with use and fade without use. It never writes memory or files itself.</p></details>
+  <details><summary>How does Slave write a song?</summary><p>Code builds a plan from a style, key, tempo, mood and structure, then renders audio with a chip sound engine. A local model scores it, six checks verify the file, and finished songs go to the public music page and radio page.</p></details>
+  <details><summary>What is the workshop?</summary><p>Slave's own folder with a 4 GB limit. It may write, run and delete its own small files there. Anything outside needs Master's yes. It can never touch sound from there.</p></details>
+  <details><summary>What happens at night?</summary><p>At 03:20 the brain backs up, at 03:40 the audit runs, at 04:00 the nightly review reads the day's chat and at 05:00 free-time work runs low and quiet. Quiet hours from 22:00 to 09:00 hold automatic lines and alerts, but Master's own ask always answers.</p></details>
+  <details><summary>Can Master stop it or reset it?</summary><p>Yes. Master can stop pondering or self-coding with a switch, reset learned memory, or nuke learned data. Every reset backs up first, and sound state files and protected music code survive.</p></details>
+</section>
+
+<section id="glossary" class="wrap section">
+  <h2>Glossary</h2>
+  <dl class="glossary">
+    <dt>Master</dt><dd>The owner of the laptop and the only person who can run private commands.</dd>
+    <dt>Guest</dt><dd>A visitor on the local chat page who gets music and chat only and no private data.</dd>
+    <dt>Ollama</dt><dd>The local program that loads and runs the open-weight language models on the laptop.</dd>
+    <dt>Local model</dt><dd>An AI model that runs on this laptop. No cloud service is called.</dd>
+    <dt>Embedding</dt><dd>A list of numbers standing for the meaning of a line, used to find matching memory by meaning.</dd>
+    <dt>Trace</dt><dd>A log row for one message that lists every model, file and service it touched.</dd>
+    <dt>Brain map</dt><dd>The live 3D graph of real nodes and links on a private page.</dd>
+    <dt>Node</dt><dd>One real thing on the map: a file, folder, module, command, model, service, device or note.</dd>
+    <dt>Link weight</dt><dd>A number that grows when two things meet again and fades slowly when unused.</dd>
+    <dt>Cluster</dt><dd>A group of related nodes that sit together in one part of the 3D space.</dd>
+    <dt>Pulse</dt><dd>A moving signal on a link that shows live activity.</dd>
+    <dt>Dashboard</dt><dd>The private home page with cards that show live state and give controls.</dd>
+    <dt>RAM watcher</dt><dd>A page and timer that sample memory every minute and keep a capped history.</dd>
+    <dt>Workshop</dt><dd>Slave's own working folder with a 4 GB limit for small scripts, tests and notes.</dd>
+    <dt>Code lab</dt><dd>A small tool that writes a short Python program and a unittest and runs the test in the workshop.</dd>
+    <dt>Pi-hole</dt><dd>A local DNS filter that blocks ad and tracker domains for the home network.</dd>
+    <dt>Tailnet</dt><dd>A private encrypted network that links only the owner's own devices; used for the phone link.</dd>
+    <dt>Quiet hours</dt><dd>22:00 to 09:00, when automatic lines and alerts stay silent.</dd>
+    <dt>Mute lock</dt><dd>A protected state where only Master can mute or unmute the speaker.</dd>
+    <dt>Changelog</dt><dd>One dated entry for each version that says what changed and why.</dd>
+    <dt>Protected manifest</dt><dd>A checksum list of core files and tests; a change must rebuild it in the same job.</dd>
+    <dt>Backup card</dt><dd>A readable summary file placed inside every backup that says what the backup holds.</dd>
+  </dl>
 </section>
 </main>
 
