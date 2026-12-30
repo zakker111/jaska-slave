@@ -15,6 +15,7 @@
     <a class="brand" href="#top"><span class="dot"></span> Jaska Slave</a>
     <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
     <nav id="nav">
+      <a href="#how">How it works</a>
       <a href="#setup">Setup</a>
       <a href="#flow">Flow</a>
       <a href="#models">Models</a>
@@ -48,9 +49,48 @@
       <div><b>1</b><span>home laptop</span></div>
       <div><b>0</b><span>cloud AI calls</span></div>
     </div>
-    <div class="chips"><a class="chip" href="#flow">How a message flows</a><a class="chip" href="#brain-map">How the brain map works</a><a class="chip" href="#commands">All commands</a><a class="chip" href="#control">Control it</a></div>
+    <div class="chips"><a class="chip" href="#how">How it does things</a><a class="chip" href="#flow">How a message flows</a><a class="chip" href="#brain-map">How the brain map works</a><a class="chip" href="#commands">All commands</a><a class="chip" href="#control">Control it</a></div>
   </div>
 </section>
+
+<section id="how" class="wrap section">
+  <h2>How it does things</h2>
+  <p>One message comes in. Slave answers with local code and local models on one laptop. Then it saves what matters and redraws the brain map. Here is the whole loop in five steps. Each step links to its full section below.</p>
+  <div class="diagram how-diagram">
+  <svg viewBox="0 0 640 300" role="img" aria-label="The whole loop in five steps: message, rules first, one model, answer, memory and brain map update">
+    <defs>
+      <marker id="how-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7cc4ff"/></marker>
+      <style>
+        .how-bx{fill:#12202e;stroke:#2a4660;stroke-width:1.5}.how-n{fill:#0b1520;stroke:#6fc3ff;stroke-width:1.5}
+        .how-t{fill:#eaf3fc;font:700 22px system-ui,sans-serif}.how-s{fill:#a9bfd3;font:17px system-ui,sans-serif;font-weight:400}
+        .how-num{fill:#8ee6b8;font:700 18px system-ui,sans-serif}
+        .how-ln{stroke:#7cc4ff;stroke-width:2.5;fill:none;marker-end:url(#how-arr)}
+        .how-back{stroke:#8ee6b8;stroke-width:2;fill:none;stroke-dasharray:7 8;marker-end:url(#how-arr);animation:howflow 2.6s linear infinite}
+        .how-lbl{fill:#8ee6b8;font:17px system-ui,sans-serif}
+      </style>
+    </defs>
+    <rect class="how-bx" x="12" y="14" width="196" height="92" rx="14"/><circle class="how-n" cx="35" cy="38" r="13"/><text class="how-num" x="35" y="44" text-anchor="middle">1</text><text class="how-t" x="110" y="66" text-anchor="middle">Message</text><text class="how-s" x="110" y="92" text-anchor="middle">chat, phone, voice</text>
+    <path class="how-ln" d="M210 60 H228"/>
+    <rect class="how-bx" x="230" y="14" width="190" height="92" rx="14"/><circle class="how-n" cx="253" cy="38" r="13"/><text class="how-num" x="253" y="44" text-anchor="middle">2</text><text class="how-t" x="325" y="66" text-anchor="middle">Rules first</text><text class="how-s" x="325" y="92" text-anchor="middle">commands and data</text>
+    <path class="how-ln" d="M422 60 H440"/>
+    <rect class="how-bx" x="442" y="14" width="190" height="92" rx="14"/><circle class="how-n" cx="465" cy="38" r="13"/><text class="how-num" x="465" y="44" text-anchor="middle">3</text><text class="how-t" x="537" y="66" text-anchor="middle">One model</text><text class="how-s" x="537" y="92" text-anchor="middle">one of five models</text>
+    <path class="how-ln" d="M537 108 V122"/>
+    <rect class="how-bx" x="442" y="126" width="190" height="92" rx="14"/><circle class="how-n" cx="465" cy="150" r="13"/><text class="how-num" x="465" y="156" text-anchor="middle">4</text><text class="how-t" x="537" y="178" text-anchor="middle">Answer</text><text class="how-s" x="537" y="204" text-anchor="middle">text + voice</text>
+    <path class="how-ln" d="M440 172 H422"/>
+    <rect class="how-bx" x="230" y="126" width="190" height="92" rx="14"/><circle class="how-n" cx="253" cy="150" r="13"/><text class="how-num" x="253" y="156" text-anchor="middle">5</text><text class="how-t" x="325" y="178" text-anchor="middle">Memory + map</text><text class="how-s" x="325" y="204" text-anchor="middle">facts and links saved</text>
+    <path class="how-back" d="M325 220 V262 Q325 276 310 276 H126 Q110 276 110 260 V110"/>
+    <text class="how-lbl" x="380" y="292" text-anchor="middle">Next time: more facts and stronger links</text>
+  </svg>
+  </div>
+  <div class="how-grid">
+    <div class="how-step"><b><span>1</span> A message arrives.</b><p>It comes from the chat card, the phone page or a voice line. <a href="#flow">See the full message flow</a>.</p></div>
+    <div class="how-step"><b><span>2</span> Fixed rules run first.</b><p>Links, the think trigger, fixed commands and live data (news, Wikipedia) run before any model, so most asks need no model at all. <a href="#commands">See every command</a>.</p></div>
+    <div class="how-step"><b><span>3</span> One local model answers.</b><p>When a model is needed, the picker sends the ask to one of five local models inside the laptop. No cloud AI is called. <a href="#models">See how one model is picked</a>.</p></div>
+    <div class="how-step"><b><span>4</span> The answer comes back.</b><p>The answer goes to the page, and the local voice speaks it when voice is on. <a href="#voice">See voice and hearing</a>.</p></div>
+    <div class="how-step"><b><span>5</span> Memory and the map update.</b><p>Useful facts go into plain memory files, and every real step draws a link on the brain map. <a href="#memory">See the memory loop</a> and <a href="#brain-map">see how links grow and fade</a>.</p></div>
+  </div>
+</section>
+
 
 <section id="setup" class="wrap section">
   <h2>The setup</h2>
@@ -70,6 +110,38 @@
 <section id="flow" class="wrap section">
   <h2>How a message flows, end to end</h2>
   <p>One message arrives from the chat card, the phone page or a voice line. It passes a fixed order. Cheap rules run before any model, and a model runs only when needed.</p>
+  <h3>The whole loop for one message</h3>
+  <div class="diagram">
+  <svg viewBox="0 0 620 380" role="img" aria-label="Loop from message to rules, model, answer, memory and brain map, then back to the next message">
+    <defs>
+      <marker id="fl-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7cc4ff"/></marker>
+      <style>
+        .fl-bx{fill:#12202e;stroke:#2a4660;stroke-width:1.5}.fl-mem{fill:#10231d;stroke:#245242;stroke-width:1.5}.fl-map{fill:#211a30;stroke:#4d3b70;stroke-width:1.5}
+        .fl-t{fill:#eaf3fc;font:700 21px system-ui,sans-serif}.fl-s{fill:#a9bfd3;font:16px system-ui,sans-serif;font-weight:400}
+        .fl-ln{stroke:#7cc4ff;stroke-width:2.4;fill:none;marker-end:url(#fl-arr)}.fl-ln2{stroke:#8ee6b8;stroke-width:2.4;fill:none;marker-end:url(#fl-arr)}
+        .fl-pulse{stroke:#ffd27c;stroke-width:3;fill:none;stroke-dasharray:10 34;animation:flflow 2.4s linear infinite}
+        .fl-lbl{fill:#8ee6b8;font:17px system-ui,sans-serif}
+      </style>
+    </defs>
+    <rect class="fl-bx" x="34" y="18" width="176" height="86" rx="14"/><text class="fl-t" x="122" y="52" text-anchor="middle">1 Message</text><text class="fl-s" x="122" y="80" text-anchor="middle">chat, phone, voice</text>
+    <path class="fl-ln" d="M212 61 H230"/>
+    <rect class="fl-bx" x="232" y="18" width="176" height="86" rx="14"/><text class="fl-t" x="320" y="52" text-anchor="middle">2 Rules first</text><text class="fl-s" x="320" y="80" text-anchor="middle">links, commands, data</text>
+    <path class="fl-ln" d="M410 61 H428"/>
+    <rect class="fl-bx" x="430" y="18" width="176" height="86" rx="14"/><text class="fl-t" x="518" y="52" text-anchor="middle">3 One model</text><text class="fl-s" x="518" y="80" text-anchor="middle">or none needed</text>
+    <path class="fl-ln" d="M518 106 V142"/>
+    <rect class="fl-bx" x="430" y="146" width="176" height="86" rx="14"/><text class="fl-t" x="518" y="180" text-anchor="middle">4 Answer</text><text class="fl-s" x="518" y="208" text-anchor="middle">text + voice</text>
+    <path class="fl-ln2" d="M428 189 H412"/>
+    <rect class="fl-mem" x="232" y="146" width="176" height="86" rx="14"/><text class="fl-t" x="320" y="180" text-anchor="middle">5 Memory</text><text class="fl-s" x="320" y="208" text-anchor="middle">save fact, top 20</text>
+    <path class="fl-ln2" d="M230 189 H214"/>
+    <rect class="fl-map" x="34" y="146" width="176" height="86" rx="14"/><text class="fl-t" x="122" y="180" text-anchor="middle">6 Brain map</text><text class="fl-s" x="122" y="208" text-anchor="middle">real links + pulse</text>
+    <path class="fl-ln2" d="M34 189 H20 Q10 189 10 178 V72 Q10 61 20 61 H32"/>
+    <path class="fl-pulse" d="M34 189 H20 Q10 189 10 178 V72 Q10 61 20 61 H32"/>
+    <text class="fl-lbl" x="330" y="278" text-anchor="middle">Every step writes one real trace row.</text>
+    <text class="fl-lbl" x="330" y="304" text-anchor="middle">The next message starts with more facts and links.</text>
+    <text class="fl-lbl" x="330" y="330" text-anchor="middle">The arrow back closes the loop.</text>
+  </svg>
+  </div>
+
   <div class="diagram">
   <svg viewBox="0 0 920 420" role="img" aria-label="Message flow diagram">
     <defs>
@@ -133,6 +205,35 @@
       <tr><td><code>nomic-embed-text</code></td><td>274 MB</td><td>Meaning search over memory, archive and facts</td><td>Loads only when memory is indexed or searched.</td></tr>
     </tbody>
   </table></div>
+  <h3>How one model is picked from the five</h3>
+  <div class="diagram">
+  <svg viewBox="0 0 600 560" role="img" aria-label="Model picker flow: fixed commands skip models; tasks go to the 0.5b, 1.5b, 3b or 7b; embeddings use nomic-embed-text">
+    <defs>
+      <marker id="md-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7cc4ff"/></marker>
+      <style>
+        .md-bx{fill:#12202e;stroke:#2a4660;stroke-width:1.5}.md-no{fill:#10231d;stroke:#245242;stroke-width:1.5}.md-warm{fill:#13251f;stroke:#8ee6b8;stroke-width:2}
+        .md-t{fill:#eaf3fc;font:700 21px system-ui,sans-serif}.md-s{fill:#a9bfd3;font:17px system-ui,sans-serif;font-weight:400}.md-small{fill:#8ee6b8;font:700 17px system-ui,sans-serif}
+        .md-ln{stroke:#7cc4ff;stroke-width:2.2;fill:none;marker-end:url(#md-arr)}
+      </style>
+    </defs>
+    <rect class="md-bx" x="150" y="10" width="300" height="54" rx="12"/><text class="md-t" x="300" y="45" text-anchor="middle">Master message</text>
+    <path class="md-ln" d="M300 66 V84"/>
+    <rect class="md-bx" x="140" y="88" width="320" height="60" rx="12"/><text class="md-t" x="300" y="126" text-anchor="middle">Fixed command matched?</text>
+    <path class="md-ln" d="M140 120 H74 V154"/><text class="md-small" x="104" y="108" text-anchor="middle">yes</text>
+    <rect class="md-no" x="8" y="158" width="128" height="74" rx="12"/><text class="md-t" x="72" y="188" text-anchor="middle">No model</text><text class="md-s" x="72" y="212" text-anchor="middle">runs directly</text>
+    <path class="md-ln" d="M300 150 V176"/><text class="md-small" x="338" y="168" text-anchor="middle">no</text>
+    <rect class="md-bx" x="140" y="180" width="320" height="60" rx="12"/><text class="md-t" x="300" y="218" text-anchor="middle">Picker reads the ask</text>
+    <path class="md-ln" d="M300 240 V262 M79 262 H516"/><path class="md-ln" d="M79 258 V280 M223 258 V280 M367 258 V280 M516 258 V280"/>
+    <rect class="md-warm" x="14" y="282" width="130" height="96" rx="12"/><text class="md-t" x="79" y="310" text-anchor="middle">0.5b</text><text class="md-s" x="79" y="334" text-anchor="middle">simple chat,</text><text class="md-s" x="79" y="354" text-anchor="middle">facts, JSON,</text><text class="md-s" x="79" y="374" text-anchor="middle">rewrites</text>
+    <rect class="md-bx" x="158" y="282" width="130" height="96" rx="12"/><text class="md-t" x="223" y="310" text-anchor="middle">1.5b</text><text class="md-s" x="223" y="334" text-anchor="middle">short code</text><text class="md-s" x="223" y="360" text-anchor="middle">tasks</text>
+    <rect class="md-bx" x="302" y="282" width="130" height="96" rx="12"/><text class="md-t" x="367" y="310" text-anchor="middle">3b</text><text class="md-s" x="367" y="334" text-anchor="middle">Finnish, hard</text><text class="md-s" x="367" y="354" text-anchor="middle">asks, math,</text><text class="md-s" x="367" y="374" text-anchor="middle">planning</text>
+    <rect class="md-bx" x="446" y="282" width="140" height="96" rx="12"/><text class="md-t" x="516" y="310" text-anchor="middle">7b</text><text class="md-s" x="516" y="334" text-anchor="middle">forced, or</text><text class="md-s" x="516" y="354" text-anchor="middle">small ones</text><text class="md-s" x="516" y="374" text-anchor="middle">failed</text>
+    <text class="md-small" x="300" y="404" text-anchor="middle">One message = one model.</text><text class="md-small" x="300" y="424" text-anchor="middle">Master can force a model for one message or always.</text>
+    <rect class="md-bx" x="14" y="446" width="270" height="96" rx="12"/><text class="md-t" x="149" y="478" text-anchor="middle">Second opinion</text><text class="md-s" x="149" y="502" text-anchor="middle">3b + 1.5b answer too,</text><text class="md-s" x="149" y="522" text-anchor="middle">one line on the difference</text>
+    <rect class="md-no" x="302" y="446" width="284" height="96" rx="12"/><text class="md-t" x="444" y="478" text-anchor="middle">nomic-embed-text</text><text class="md-s" x="444" y="502" text-anchor="middle">meaning search over memory,</text><text class="md-s" x="444" y="522" text-anchor="middle">archive and facts only</text>
+  </svg>
+  </div>
+
   <div class="card wide"><h3>What Ollama is</h3><p>Ollama is the free program that runs AI models on the laptop. It keeps the model files on disk, loads one into RAM when a question needs it, and frees it later. It listens only inside the laptop, and nothing reaches the cloud.</p><p>To see and manage them: <code>ollama list</code> shows the models on disk. The commands <code>model_usage</code> and <code>model_sizes</code> show real use and size, and <code>model_unload</code> shows the real loaded state and unloads a model. Only the small 0.5b is always loaded, to keep answers fast.</p></div>
   <div class="grid cards two">
     <div class="card"><h3>Loading rules</h3><p>Only the tiny 0.5b model is warmed at start, so its prompt is ready. Other models load only when a question needs them and are freed after about 60 s idle. Ollama keeps at most three models loaded at once, so the tiny model and one or two larger models fit. A background watcher checks the loaded list every 10 seconds and warms the tiny model again if another request evicted it.</p></div>
@@ -144,22 +245,38 @@
 <section id="memory" class="wrap section">
   <h2>Memory and learning</h2>
   <p>Slave keeps memory in plain files on the laptop. It does not train its weights. It writes facts, indexes them by meaning, and reads back only the lines that match a question.</p>
-  <div class="diagram small">
-  <svg viewBox="0 0 900 200" role="img" aria-label="Memory flow diagram">
-    <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8ee6b8"/></marker>
-    <style>.bx{fill:#10231d;stroke:#245242;rx:10}.t{fill:#e6f7ee;font:600 14px system-ui,sans-serif}.s{fill:#9cc7b4;font:12px system-ui,sans-serif}.ln{stroke:#8ee6b8;stroke-width:2;fill:none;marker-end:url(#b)}</style></defs>
-    <rect class="bx" x="20" y="60" width="150" height="70"/><text class="t" x="34" y="90">Message or fact</text><text class="s" x="34" y="110">chat, !Master, nightly</text>
-    <rect class="bx" x="230" y="20" width="180" height="66"/><text class="t" x="244" y="48">Memory file</text><text class="s" x="244" y="68">128 KB cap, archive</text>
-    <rect class="bx" x="230" y="114" width="180" height="66"/><text class="t" x="244" y="142">Topic fact files</text><text class="s" x="244" y="162">music, tastes, routine...</text>
-    <rect class="bx" x="470" y="60" width="190" height="70"/><text class="t" x="484" y="90">Meaning index</text><text class="s" x="484" y="110">nomic-embed-text vectors</text>
-    <rect class="bx" x="710" y="60" width="170" height="70"/><text class="t" x="724" y="90">Question</text><text class="s" x="724" y="110">top 20 lines + pins</text>
-    <path class="ln" d="M170 85 C200 85 200 53 228 53"/>
-    <path class="ln" d="M170 105 C200 105 200 147 228 147"/>
-    <path class="ln" d="M410 53 C440 53 440 85 468 85"/>
-    <path class="ln" d="M410 147 C440 147 440 105 468 105"/>
-    <path class="ln" d="M660 95 L708 95"/>
+  <h3>The memory read and write loop</h3>
+  <div class="diagram">
+  <svg viewBox="0 0 600 430" role="img" aria-label="Memory loop: question goes to the meaning index, matches give top 20 lines plus pinned facts, the model answers, a new fact is saved to the memory file with a 128 KB cap, and changed lines go back to the index">
+    <defs>
+      <marker id="mm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8ee6b8"/></marker>
+      <style>
+        .mm-bx{fill:#10231d;stroke:#245242;stroke-width:1.5}.mm-q{fill:#12202e;stroke:#2a4660;stroke-width:1.5}.mm-pin{fill:#2a2416;stroke:#6b5a2f;stroke-width:1.5}
+        .mm-t{fill:#eaf7f0;font:700 21px system-ui,sans-serif}.mm-s{fill:#9fcab7;font:17px system-ui,sans-serif;font-weight:400}.mm-k{fill:#ffd27c;font:700 16px system-ui,sans-serif}
+        .mm-ln{stroke:#8ee6b8;stroke-width:2.2;fill:none;marker-end:url(#mm-arr)}
+      </style>
+    </defs>
+    <rect class="mm-q" x="8" y="18" width="166" height="74" rx="12"/><text class="mm-t" x="91" y="49" text-anchor="middle">Question</text><text class="mm-s" x="91" y="74" text-anchor="middle">chat, phone, voice</text>
+    <path class="mm-ln" d="M176 55 H206"/>
+    <rect class="mm-bx" x="210" y="18" width="176" height="74" rx="12"/><text class="mm-t" x="298" y="49" text-anchor="middle">Meaning index</text><text class="mm-s" x="298" y="74" text-anchor="middle">nomic-embed-text</text>
+    <path class="mm-ln" d="M388 55 H416"/>
+    <rect class="mm-q" x="420" y="18" width="172" height="74" rx="12"/><text class="mm-t" x="506" y="49" text-anchor="middle">Matches</text><text class="mm-s" x="506" y="74" text-anchor="middle">top 20 + all pins</text>
+    <path class="mm-ln" d="M506 94 V126"/>
+    <rect class="mm-q" x="420" y="130" width="172" height="72" rx="12"/><text class="mm-t" x="506" y="160" text-anchor="middle">Prompt + model</text><text class="mm-s" x="506" y="184" text-anchor="middle">one local model</text>
+    <path class="mm-ln" d="M506 204 V238"/>
+    <rect class="mm-q" x="420" y="242" width="172" height="74" rx="12"/><text class="mm-t" x="506" y="273" text-anchor="middle">Answer</text><text class="mm-s" x="506" y="298" text-anchor="middle">text + voice</text>
+    <path class="mm-ln" d="M418 279 H392"/>
+    <rect class="mm-bx" x="210" y="242" width="178" height="74" rx="12"/><text class="mm-t" x="299" y="273" text-anchor="middle">New fact</text><text class="mm-s" x="299" y="298" text-anchor="middle">chat, nightly, !Master</text>
+    <path class="mm-ln" d="M208 279 H180"/>
+    <rect class="mm-bx" x="8" y="236" width="168" height="86" rx="12"/><text class="mm-t" x="92" y="267" text-anchor="middle">Memory file</text><text class="mm-s" x="92" y="291" text-anchor="middle">128 KB cap</text><text class="mm-s" x="92" y="311" text-anchor="middle">over cap: archive</text>
+    <path class="mm-ln" d="M176 268 H194 V198 H300 V96"/>
+    <text class="mm-k" x="246" y="188" text-anchor="middle">changed lines only</text>
+    <rect class="mm-pin" x="420" y="336" width="172" height="58" rx="12"/><text class="mm-t" x="506" y="362" text-anchor="middle">Pinned facts</text><text class="mm-s" x="506" y="384" text-anchor="middle">always added</text>
+    <path class="mm-ln" d="M592 366 H598 V74 H594"/>
+    <text class="mm-s" x="10" y="418" text-anchor="start">Old dated lines move word for word to the archive. Nothing is deleted.</text>
   </svg>
   </div>
+
   <div class="grid cards two">
     <div class="card"><h3>Main memory file</h3><p>Long-term memory lives in one Markdown file with a 128 KB cap. When it grows past the cap, the oldest dated detail lines move word for word into an archive file. Nothing is deleted. The live file keeps the newest facts and one pointer line. Three fixed sections never move: tools and abilities, the server it lives on, and the dashboard map.</p></div>
     <div class="card"><h3>Pinned facts and topic files</h3><p>Pinned facts live outside the cap, so they always reach the prompt. Topic facts live in small files, one per topic such as music, tastes, people, devices, routine, projects and places. A new topic needs no code change. A plain question like "what do you remember about X" answers with no model.</p></div>
@@ -173,6 +290,38 @@
 <section id="brain-map" class="wrap section">
   <h2>The 3D brain map</h2>
   <p>The brain map is a live, read-only 3D picture of what Slave really is and what it did. Every dot and line comes from a real file, log, service or model call. It sits on a private page, and a visitor sees real data, never a guess.</p>
+  <h3>How links grow, fade and pulse</h3>
+  <div class="diagram">
+  <svg viewBox="0 0 600 484" role="img" aria-label="Brain map link rules: a fresh pair starts at weight 1, each use adds one to the count and raises the factor by 20 percent of the gap, unused links fade after one day by 0.10 a day to a floor of 0.15, pulsing dot crosses strong links faster">
+    <defs>
+      <style>
+        .br-t{fill:#efe8ff;font:700 21px system-ui,sans-serif}.br-s{fill:#b3a6cc;font:17px system-ui,sans-serif;font-weight:400}.br-k{fill:#ffd27c;font:700 17px system-ui,sans-serif}
+        .br-ln{stroke:#c9a2ff;stroke-width:2;fill:none}.br-dim{stroke:#6b5b8f;stroke-width:1.5;fill:none}
+        .br-pulse{stroke:#ffd27c;stroke-width:3.5;fill:none;stroke-dasharray:8 42;animation:brflow 2.2s linear infinite}
+        .br-n1{fill:#c9a2ff}.br-n2{fill:#8ee6b8}.br-n3{fill:#6fc3ff}
+        .br-rule{fill:#10231d;stroke:#245242;stroke-width:1.5}
+      </style>
+    </defs>
+    <rect x="8" y="8" width="584" height="150" rx="14" fill="#0f1821" stroke="#213246"/>
+    <line class="br-ln" x1="150" y1="84" x2="360" y2="84"/><line class="br-pulse" x1="150" y1="84" x2="360" y2="84"/>
+    <circle class="br-n1" cx="150" cy="84" r="16"/><circle class="br-n2" cx="360" cy="84" r="16"/>
+    <line class="br-dim" x1="360" y1="84" x2="520" y2="60"/><circle class="br-n3" cx="520" cy="60" r="12"/>
+    <text class="br-s" x="255" y="62" text-anchor="middle">strong link: bright, thick, fast pulse</text>
+    <text class="br-s" x="468" y="116" text-anchor="middle">faded link: soft, thin</text>
+    <text class="br-s" x="300" y="138" text-anchor="middle">One link is one real pair that met in a real message or record.</text>
+    <rect class="br-rule" x="8" y="172" width="284" height="104" rx="12"/>
+    <text class="br-t" x="150" y="204" text-anchor="middle">Fresh pair</text><text class="br-s" x="150" y="230" text-anchor="middle">weight 1.0, count 1</text><text class="br-s" x="150" y="254" text-anchor="middle">factor starts at 1.0</text>
+    <path class="br-ln" d="M294 224 H314"/><polygon points="314,218 326,224 314,230" fill="#c9a2ff"/>
+    <rect class="br-rule" x="330" y="172" width="262" height="104" rx="12"/>
+    <text class="br-t" x="461" y="204" text-anchor="middle">Used again</text><text class="br-s" x="461" y="230" text-anchor="middle">count +1</text><text class="br-k" x="461" y="254" text-anchor="middle">factor +20% of the gap to full</text>
+    <rect class="br-rule" x="8" y="292" width="584" height="74" rx="12"/>
+    <text class="br-s" x="300" y="322" text-anchor="middle">Unused link: 1 day grace, then fade 0.10 a day</text><text class="br-s" x="300" y="348" text-anchor="middle">down to a floor of 0.15. Links never vanish.</text>
+    <rect class="br-rule" x="8" y="382" width="584" height="92" rx="12"/>
+    <text class="br-t" x="300" y="410" text-anchor="middle">Strength = count x factor after unused fade</text>
+    <text class="br-s" x="300" y="438" text-anchor="middle">Pulse speed: dim at 1, mid at 10, full at 100+.</text><text class="br-s" x="300" y="460" text-anchor="middle">A strong link is thicker, brighter and crosses in half the time.</text>
+  </svg>
+  </div>
+
   <div class="diagram">
   <svg viewBox="0 0 900 320" role="img" aria-label="Brain map groups and links diagram">
     <defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a2ff"/></marker>
@@ -239,6 +388,41 @@
 <section id="workshop" class="wrap section">
   <h2>The workshop</h2>
   <p>The workshop is Slave's own working folder on the laptop. It can make small things there without asking, like a practice program, a test, a note or an experiment. The folder has a hard limit of 4 GB, and the music folder counts toward the same limit. Slave can write, run and install small files and scripts there, make sub-folders and delete its own files. It may not touch sound, may not use the shell or network to attack anything, and may not use version or secret folders. Anything outside the workshop needs Master's yes. If a write would pass the 4 GB cap, it is refused before it happens.</p>
+  <h3>The workshop folder tree</h3>
+  <div class="diagram">
+  <svg viewBox="0 0 600 500" role="img" aria-label="Workshop folder tree: one 4 GB folder with mind-work, skill-practice, skill-ideas, tests-full runs, self-code, code-lab, notes, memory, logs, videos, slave-usb, ctrl-v-music-site and small-jobs">
+    <defs>
+      <style>
+        .wk-root{fill:#13251f;stroke:#8ee6b8;stroke-width:2}
+        .wk-bx{fill:#12202e;stroke:#2a4660;stroke-width:1.5}
+        .wk-t{fill:#eaf3fc;font:700 19px system-ui,sans-serif}.wk-r{fill:#eaf7f0;font:700 21px system-ui,sans-serif}
+        .wk-ln{stroke:#3d5c7a;stroke-width:2;fill:none}
+      </style>
+    </defs>
+    <rect class="wk-root" x="170" y="8" width="260" height="50" rx="12"/><text class="wk-r" x="300" y="40" text-anchor="middle">workshop/ (4 GB cap)</text>
+    <path class="wk-ln" d="M300 58 V84 M156 84 H444 M156 84 V108 M156 108 V166 V224 V282 V340 V398 V456 M444 84 V108 M444 108 V166 V224 V282 V340 V398 V456"/>
+    <path class="wk-ln" d="M156 132 H166 M156 190 H166 M156 248 H166 M156 306 H166 M156 364 H166 M156 422 H166 M156 480 H166 M444 132 H434 M444 190 H434 M444 248 H434 M444 306 H434 M444 364 H434 M444 422 H434"/>
+    <rect class="wk-bx" x="14" y="108" width="146" height="46" rx="9"/><text class="wk-t" x="87" y="138" text-anchor="middle">mind-work</text>
+    <rect class="wk-bx" x="14" y="166" width="146" height="46" rx="9"/><text class="wk-t" x="87" y="196" text-anchor="middle">skill-practice</text>
+    <rect class="wk-bx" x="14" y="224" width="146" height="46" rx="9"/><text class="wk-t" x="87" y="254" text-anchor="middle">skill-ideas</text>
+    <rect class="wk-bx" x="14" y="282" width="146" height="46" rx="9"/><text class="wk-t" x="87" y="312" text-anchor="middle">tests-full-*</text>
+    <rect class="wk-bx" x="14" y="340" width="146" height="46" rx="9"/><text class="wk-t" x="87" y="370" text-anchor="middle">self-code</text>
+    <rect class="wk-bx" x="14" y="398" width="146" height="46" rx="9"/><text class="wk-t" x="87" y="428" text-anchor="middle">code-lab</text>
+    <rect class="wk-bx" x="14" y="456" width="146" height="46" rx="9"/><text class="wk-t" x="87" y="486" text-anchor="middle">notes</text>
+    <rect class="wk-bx" x="440" y="108" width="146" height="46" rx="9"/><text class="wk-t" x="513" y="138" text-anchor="middle">memory</text>
+    <rect class="wk-bx" x="440" y="166" width="146" height="46" rx="9"/><text class="wk-t" x="513" y="196" text-anchor="middle">logs</text>
+    <rect class="wk-bx" x="440" y="224" width="146" height="46" rx="9"/><text class="wk-t" x="513" y="254" text-anchor="middle">videos</text>
+    <rect class="wk-bx" x="440" y="282" width="146" height="46" rx="9"/><text class="wk-t" x="513" y="312" text-anchor="middle">slave-usb</text>
+    <rect class="wk-bx" x="440" y="340" width="146" height="46" rx="9"/><text class="wk-t" x="513" y="368" text-anchor="middle" style="font-size:15px">ctrl-v-music-site</text>
+    <rect class="wk-bx" x="440" y="398" width="146" height="46" rx="9"/><text class="wk-t" x="513" y="428" text-anchor="middle">small-jobs</text>
+    <text class="wk-r" x="300" y="176" text-anchor="middle" fill="#9bb1c6" style="font:16px system-ui,sans-serif;font-weight:400">No sound changes,</text>
+    <text class="wk-r" x="300" y="204" text-anchor="middle" fill="#9bb1c6" style="font:16px system-ui,sans-serif;font-weight:400">no shell, no secrets,</text>
+    <text class="wk-r" x="300" y="232" text-anchor="middle" fill="#9bb1c6" style="font:16px system-ui,sans-serif;font-weight:400">4 GB hard cap.</text>
+    <text class="wk-r" x="300" y="290" text-anchor="middle" fill="#8ee6b8" style="font:16px system-ui,sans-serif;font-weight:400">What lives where</text>
+    <text class="wk-r" x="300" y="318" text-anchor="middle" fill="#9bb1c6" style="font:16px system-ui,sans-serif;font-weight:400">is in the table below.</text>
+  </svg>
+  </div>
+
   <div class="table-wrap"><table>
     <thead><tr><th>Folder</th><th>What lives there</th></tr></thead>
     <tbody>
@@ -267,6 +451,47 @@
   <div id="cmd-root"><noscript><p>Turn on JavaScript to see the command tables. The rest of this page works without it.</p></noscript></div>
   <h3 id="timeline">What it does by itself: a day in order</h3>
   <p>Timers run these jobs without a chat message. All use local code and local models. This is the main timer list from the laptop.</p>
+  <h3>The day as one clock</h3>
+  <div class="diagram">
+  <svg viewBox="0 0 600 500" role="img" aria-label="24 hour clock with the main timed jobs: 00:10 GPS log cleanup, 03:20 backup, 03:40 audit, 04:00 nightly review, 05:00 self work, 06:15 and 06:45 songs, 12:00 songs, 15:00 learning test, 22:00 quiet hours, 23:59 GPS export">
+    <defs>
+      <style>
+        .tl-face{fill:#0f1821;stroke:#213246;stroke-width:2}.tl-ring{fill:none;stroke:#2a4660;stroke-width:1.5}
+        .tl-tick{stroke:#31485e;stroke-width:1.5}.tl-h{fill:#9bb1c6;font:700 17px system-ui,sans-serif}
+        .tl-e{fill:#9ed4ff;font:700 16px system-ui,sans-serif}.tl-m{fill:#ffd27c;font:700 16px system-ui,sans-serif}.tl-q{fill:#c9a2ff;font:700 16px system-ui,sans-serif}
+        .tl-dot{fill:#6fc3ff}.tl-dotm{fill:#ffd27c}.tl-dotq{fill:#c9a2ff}
+        .tl-hand{stroke:#8ee6b8;stroke-width:4;stroke-linecap:round;animation:tlturn 60s linear infinite;transform-origin:300px 250px}
+        .tl-cap{fill:#9bb1c6;font:16px system-ui,sans-serif}
+      </style>
+    </defs>
+    <circle class="tl-face" cx="300" cy="250" r="150"/>
+    <circle class="tl-ring" cx="300" cy="250" r="128"/>
+    <g class="tl-tick">
+      <line x1="300" y1="100" x2="300" y2="114"/><line x1="300" y1="386" x2="300" y2="400"/><line x1="150" y1="250" x2="164" y2="250"/><line x1="436" y1="250" x2="450" y2="250"/>
+      <line x1="406" y1="144" x2="397" y2="154"/><line x1="194" y1="356" x2="203" y2="346"/><line x1="194" y1="144" x2="203" y2="154"/><line x1="406" y1="356" x2="397" y2="346"/>
+    </g>
+    <text class="tl-h" x="300" y="142" text-anchor="middle">00</text><text class="tl-h" x="414" y="256" text-anchor="middle">06</text><text class="tl-h" x="300" y="368" text-anchor="middle">12</text><text class="tl-h" x="186" y="256" text-anchor="middle">18</text>
+    <circle class="tl-dot" cx="307" cy="100" r="5"/>
+    <circle class="tl-dot" cx="415" cy="154" r="5"/><circle class="tl-dot" cx="423" cy="164" r="5"/><circle class="tl-dot" cx="430" cy="175" r="5"/><circle class="tl-dot" cx="445" cy="211" r="5"/>
+    <circle class="tl-dotm" cx="450" cy="260" r="6"/><circle class="tl-dotm" cx="447" cy="279" r="5"/><circle class="tl-dotm" cx="300" cy="400" r="6"/>
+    <circle class="tl-dot" cx="194" cy="356" r="5"/><circle class="tl-dotq" cx="225" cy="120" r="6"/><circle class="tl-dot" cx="300" cy="103" r="5"/>
+    <g class="tl-hand"><line x1="300" y1="250" x2="300" y2="134"/><circle cx="300" cy="250" r="6" fill="#8ee6b8"/></g>
+    <text class="tl-e" x="332" y="28" text-anchor="start">00:10 GPS cleanup</text>
+    <text class="tl-e" x="268" y="28" text-anchor="end">23:59 GPS export</text>
+    <text class="tl-e" x="454" y="132" text-anchor="start">03:20 backup</text>
+    <text class="tl-e" x="454" y="156" text-anchor="start">03:40 audit</text>
+    <text class="tl-e" x="454" y="180" text-anchor="start">04:00 review</text>
+    <text class="tl-e" x="454" y="204" text-anchor="start">05:00 self work</text>
+    <text class="tl-m" x="458" y="252" text-anchor="start">06:15 songs</text>
+    <text class="tl-m" x="458" y="276" text-anchor="start">06:45 songs</text>
+    <text class="tl-m" x="300" y="438" text-anchor="middle">12:00 songs</text>
+    <text class="tl-e" x="10" y="415" text-anchor="start">15:00 learning test</text>
+    <text class="tl-q" x="10" y="114" text-anchor="start">22:00 quiet hours</text>
+    <text class="tl-cap" x="300" y="466" text-anchor="middle">Every minute: RAM sample, link fade. Every 10 min: service guard, heartbeat.</text>
+    <text class="tl-cap" x="300" y="488" text-anchor="middle">Every 30 s: map watchdog, desktop chat guard. Full list in the table below.</text>
+  </svg>
+  </div>
+
   <div class="table-wrap"><table>
     <thead><tr><th>Time</th><th>Job</th><th>What it does</th></tr></thead>
     <tbody>
@@ -316,6 +541,125 @@
     <p><a href="https://zakker111.github.io/ctrl-v-music/" target="_blank" rel="noopener">CTRL-C music page</a> — the public song wall: every published Slave song with a card, audio file and details.</p>
     <p><a href="https://ctrl-v-night-sauna-radio-tu0f22.freebuff.site/" target="_blank" rel="noopener">Night Sauna Radio</a> — the sauna radio page: a small set of the same songs played as a live radio rotation with its own player.</p>
   </div>
+  <h3 id="song-example">One real song, start to finish: SCRATCH THE NIGHT</h3>
+  <p>This is one real recent Slave song from the laptop. It was made on 29 December 2026 as the daily Master song. Every number and picture in this walkthrough comes from that song's own files: its song record, its judge score and its MIDI note score.</p>
+  <div class="meta-chips">
+    <span>Style: RAVE HARDCORE SCRATCH ANTHEM</span><span>170 BPM</span><span>E minor</span><span>4/4</span><span>Length 2:21 (141.18 s)</span><span>100 bars</span><span>Judge score 95.6/100</span><span>Checks 7/7</span><span>Originality 78.7/100 (Very original)</span><span>Published MP3 5.6 MB</span>
+  </div>
+  <div class="card wide"><h3>The real prompt that started it</h3><p class="quote">"Hand-written happy-hardcore banger at 170 BPM in E minor (RAVE HARDCORE SCRATCH ANTHEM). Hard four-on-the-floor kick, clap on two and four, fast 16th hats and offbeat open hats, fat picked bass with a clean sine sub, a huge hands-in-the-air lead hook, a rising snare-roll build into the second drop and a clean double-hit ending. Detuned hoover stabs bend down over the offbeat. A long build and a scratch break with tape echoes open the second drop."</p></div>
+  <h4>The path from prompt to live page</h4>
+  <div class="diagram">
+  <svg viewBox="0 0 560 676" role="img" aria-label="Eight steps for SCRATCH THE NIGHT: prompt, plan, five tracks with 3032 notes, render WAV MIDI MP3 FLAC, 7 checks and judge score 95.6, cover and 8 second loop, unique name, live song page">
+    <defs>
+      <marker id="sw-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7cc4ff"/></marker>
+      <style>
+        .sw-bx{fill:#12202e;stroke:#2a4660;stroke-width:1.5}.sw-fin{fill:#10231d;stroke:#245242;stroke-width:2}
+        .sw-n{fill:#0b1520;stroke:#6fc3ff;stroke-width:1.5}.sw-num{fill:#8ee6b8;font:700 19px system-ui,sans-serif}
+        .sw-t{fill:#eaf3fc;font:700 21px system-ui,sans-serif}.sw-s{fill:#a9bfd3;font:17px system-ui,sans-serif;font-weight:400}
+        .sw-ln{stroke:#7cc4ff;stroke-width:2.4;fill:none;marker-end:url(#sw-arr)}
+      </style>
+    </defs>
+    <rect class="sw-bx" x="36" y="12" width="500" height="68" rx="13"/><circle class="sw-n" cx="64" cy="46" r="15"/><text class="sw-num" x="64" y="52" text-anchor="middle">1</text><text class="sw-t" x="92" y="40">Prompt</text><text class="sw-s" x="92" y="64">happy-hardcore banger, 170 BPM, E minor</text>
+    <path class="sw-ln" d="M286 82 V96"/>
+    <rect class="sw-bx" x="36" y="100" width="500" height="68" rx="13"/><circle class="sw-n" cx="64" cy="134" r="15"/><text class="sw-num" x="64" y="140" text-anchor="middle">2</text><text class="sw-t" x="92" y="128">Plan in code</text><text class="sw-s" x="92" y="152">8 sections, 100 bars, seed 20261229</text>
+    <path class="sw-ln" d="M286 170 V184"/>
+    <rect class="sw-bx" x="36" y="188" width="500" height="68" rx="13"/><circle class="sw-n" cx="64" cy="222" r="15"/><text class="sw-num" x="64" y="228" text-anchor="middle">3</text><text class="sw-t" x="92" y="216">Write five tracks</text><text class="sw-s" x="92" y="240">Bass, Chords, Lead, Scratch, Drums = 3,032 notes</text>
+    <path class="sw-ln" d="M286 258 V272"/>
+    <rect class="sw-bx" x="36" y="276" width="500" height="68" rx="13"/><circle class="sw-n" cx="64" cy="310" r="15"/><text class="sw-num" x="64" y="316" text-anchor="middle">4</text><text class="sw-t" x="92" y="304">Render the files</text><text class="sw-s" x="92" y="328">WAV 24-bit, MIDI, MP3 320 kbps, FLAC</text>
+    <path class="sw-ln" d="M286 346 V360"/>
+    <rect class="sw-bx" x="36" y="364" width="500" height="68" rx="13"/><circle class="sw-n" cx="64" cy="398" r="15"/><text class="sw-num" x="64" y="404" text-anchor="middle">5</text><text class="sw-t" x="92" y="392">Checks and judge</text><text class="sw-s" x="92" y="416">7/7 checks pass, music score 95.6/100</text>
+    <path class="sw-ln" d="M286 434 V448"/>
+    <rect class="sw-bx" x="36" y="452" width="500" height="68" rx="13"/><circle class="sw-n" cx="64" cy="486" r="15"/><text class="sw-num" x="64" y="492" text-anchor="middle">6</text><text class="sw-t" x="92" y="480">Cover and moving loop</text><text class="sw-s" x="92" y="504">512 px pixel cover, 8 s loop = 120 frames at 15 fps</text>
+    <path class="sw-ln" d="M286 522 V536"/>
+    <rect class="sw-bx" x="36" y="540" width="500" height="68" rx="13"/><circle class="sw-n" cx="64" cy="574" r="15"/><text class="sw-num" x="64" y="580" text-anchor="middle">7</text><text class="sw-t" x="92" y="568">Unique name</text><text class="sw-s" x="92" y="592">SCRATCH THE NIGHT was free; the same file is skipped</text>
+    <path class="sw-ln" d="M286 610 V624"/>
+    <rect class="sw-fin" x="36" y="628" width="500" height="42" rx="12"/><circle class="sw-n" cx="64" cy="649" r="14"/><text class="sw-num" x="64" y="655" text-anchor="middle">8</text><text class="sw-t" x="92" y="656">Live song page + audio, live check 200</text>
+  </svg>
+  </div>
+
+  <h4>The real piano roll from its note data</h4>
+  <p>This picture is drawn directly from the song's real MIDI file. Each lane is one track and each small bar is one real note, placed at its real time and pitch. The section names and bar ranges at the top are the real song structure.</p>
+  <figure class="media-card">
+    <picture><source media="(max-width:640px)" srcset="song-scratch-roll-phone.webp"><img src="song-scratch-roll.webp" width="1200" height="560" loading="lazy" decoding="async" alt="Real piano roll of SCRATCH THE NIGHT drawn from its MIDI score: lanes for bass, chords, lead, scratch and drums across 100 bars in sections intro, build, drop, break, build2, drop2, tag and outro."></picture>
+    <figcaption>Real note picture from the song MIDI (3,032 notes, 100 bars, 170 BPM, E minor). Bass is blue, chords green, lead gold, scratch purple and drums pink. Silence in a lane is a real rest.</figcaption>
+  </figure>
+  <div class="legend track-legend">
+    <span><i class="sw-dot d1"></i>Bass 1,152 notes</span><span><i class="sw-dot d2"></i>Chords 400 notes</span><span><i class="sw-dot d3"></i>Lead 394 notes</span><span><i class="sw-dot d4"></i>Scratch 4 notes</span><span><i class="sw-dot d5"></i>Drums 1,082 notes</span>
+  </div>
+
+  <h4>What each instrument track does</h4>
+  <div class="grid cards two">
+    <div class="card"><h3>Bass track (1,152 notes)</h3><p>A low synth bass, pitch 28 to 50. It is silent in the intro, enters in the first build and drives hard in the drops. It plays short notes on the beat grid: the average note is about a 16th of a bar long. In the second drop it plays 384 notes, the most of any section.</p></div>
+    <div class="card"><h3>Chords track (400 notes)</h3><p>Long, held chord notes, mostly 4 notes per bar, that keep the E minor harmony steady in every section. The average note is 1,920 MIDI ticks long (one whole bar), so the harmony sits under the busy lead and drums.</p></div>
+    <div class="card"><h3>Lead track (394 notes)</h3><p>The hands-in-the-air hook. It is silent in the intro, the first build and the second build. It enters at bar 21 in the first drop with 112 notes, rests through the break, then carries the second drop (168 notes) and the tag (96 notes). The last 2 notes close the outro.</p></div>
+    <div class="card"><h3>Ch 6 scratch track (4 notes)</h3><p>Exactly four short scratch hits, all inside the break at bars 37 to 44. Tape echoes from those hits open the way into the second drop.</p></div>
+    <div class="card"><h3>Drums track (1,082 notes)</h3><p>Kick, clap, 16th hats and fills on MIDI channel 10. The intro has only 24 light hits. The drops carry 228 and 366 drum hits, and the score counts 40 fill bars across the song. It stops to a short outro with 12 hits.</p></div>
+    <div class="card"><h3>How the score hears it</h3><p>Lead notes stay in key (100%), 97.5% move by a step, and the hook returns 6 times. Chords, bass and lead fit the key with zero clashes. Drums are 100% on the grid in 95 active bars of 100. The mix has 0 clipped samples and true peak -0.7 dBFS.</p></div>
+  </div>
+
+  <h4>The real sections, bar by bar</h4>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Section</th><th>Bars</th><th>Notes (bass / chords / lead / scratch / drums)</th><th>What happens there</th></tr></thead>
+    <tbody>
+      <tr><td>intro</td><td>1–8</td><td>0 / 32 / 0 / 0 / 24</td><td>Chords and a few light drum hits set the key. No bass and no lead yet.</td></tr>
+      <tr><td>build</td><td>9–20</td><td>96 / 48 / 0 / 0 / 112</td><td>The bass and drums enter and climb. The lead still waits.</td></tr>
+      <tr><td>drop</td><td>21–36</td><td>256 / 64 / 112 / 0 / 228</td><td>The first full drop: the lead hook enters at bar 21 over full drums and bass.</td></tr>
+      <tr><td>break</td><td>37–44</td><td>16 / 32 / 16 / 4 / 48</td><td>The drums drop back. All four scratch hits land here, and tape echoes lead into the next build.</td></tr>
+      <tr><td>build2</td><td>45–56</td><td>96 / 48 / 0 / 0 / 64</td><td>The second build with a snare roll. Lead is silent again.</td></tr>
+      <tr><td>drop2</td><td>57–80</td><td>384 / 96 / 168 / 0 / 366</td><td>The longest and fullest part: 24 bars and 1,014 notes in total.</td></tr>
+      <tr><td>tag</td><td>81–96</td><td>256 / 64 / 96 / 0 / 228</td><td>The hook comes back one more time with full drums and bass.</td></tr>
+      <tr><td>outro</td><td>97–100</td><td>48 / 16 / 2 / 0 / 12</td><td>A short run to the clean double-hit ending: the last 2 lead notes.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>The real cover art and its moving loop</h4>
+  <p>Slave drew the cover in the same pixel style as the art maker, then the animation studio turned it into a seamless 8 second loop: 120 frames at 15 fps, made at 22:25 on 29 December 2026. Both pictures below are the real files, shown small.</p>
+  <div class="song-art">
+    <figure class="media-card">
+      <img src="song-scratch-cover.webp" width="512" height="512" loading="lazy" decoding="async" alt="Real 512 pixel pixel-art cover of SCRATCH THE NIGHT: pixel dance floor under the disco moon, brown owl and white husky, turntables and a vinyl scratch.">
+      <figcaption>Real cover art at 512 px. Title SCRATCH THE NIGHT, pixel dance floor under a disco moon, brown owl and white husky, turntables and a vinyl scratch.</figcaption>
+    </figure>
+    <figure class="media-card">
+      <img src="song-scratch-loop.webp" width="200" height="200" loading="lazy" decoding="async" alt="Animated preview of the real 8 second loop made from the SCRATCH THE NIGHT cover art.">
+      <figcaption>The real 8 second loop, shown small and at 6 frames per second so the page stays light. The full loop is 120 frames at 15 fps, with MP4 at 900 and 512 px, WebP at 320 px and GIF at 280 px.</figcaption>
+    </figure>
+  </div>
+
+  <h4>The score breakdown</h4>
+  <div class="diagram">
+  <svg viewBox="0 0 600 332" role="img" aria-label="Judge score breakdown for SCRATCH THE NIGHT: melody 99.7, harmony 100, rhythm 89.1, arrangement 97.7, mix 90.5, musicality 96.6, total 95.6 out of 100, pass mark 62">
+    <defs>
+      <style>
+        .sc-l{fill:#dcebf8;font:700 19px system-ui,sans-serif}.sc-v{fill:#8ee6b8;font:700 19px system-ui,sans-serif}
+        .sc-bar{fill:#1c3852}.sc-fill{fill:#6fc3ff}.sc-tot{fill:#8ee6b8}.sc-pass{stroke:#ffd27c;stroke-width:2;stroke-dasharray:6 5}
+        .sc-p{fill:#ffd27c;font:700 16px system-ui,sans-serif}.sc-note{fill:#9bb1c6;font:16px system-ui,sans-serif}
+      </style>
+    </defs>
+    <text class="sc-l" x="12" y="34">melody</text><rect class="sc-bar" x="150" y="14" width="350" height="26" rx="6"/><rect class="sc-fill" x="150" y="14" width="349" height="26" rx="6"/><text class="sc-v" x="512" y="34">99.7</text>
+    <text class="sc-l" x="12" y="72">harmony</text><rect class="sc-bar" x="150" y="52" width="350" height="26" rx="6"/><rect class="sc-fill" x="150" y="52" width="350" height="26" rx="6"/><text class="sc-v" x="512" y="72">100</text>
+    <text class="sc-l" x="12" y="110">rhythm</text><rect class="sc-bar" x="150" y="90" width="350" height="26" rx="6"/><rect class="sc-fill" x="150" y="90" width="312" height="26" rx="6"/><text class="sc-v" x="512" y="110">89.1</text>
+    <text class="sc-l" x="12" y="148">arrangement</text><rect class="sc-bar" x="150" y="128" width="350" height="26" rx="6"/><rect class="sc-fill" x="150" y="128" width="342" height="26" rx="6"/><text class="sc-v" x="512" y="148">97.7</text>
+    <text class="sc-l" x="12" y="186">mix</text><rect class="sc-bar" x="150" y="166" width="350" height="26" rx="6"/><rect class="sc-fill" x="150" y="166" width="317" height="26" rx="6"/><text class="sc-v" x="512" y="186">90.5</text>
+    <text class="sc-l" x="12" y="224">musicality</text><rect class="sc-bar" x="150" y="204" width="350" height="26" rx="6"/><rect class="sc-fill" x="150" y="204" width="338" height="26" rx="6"/><text class="sc-v" x="512" y="224">96.6</text>
+    <text class="sc-l" x="12" y="270">total</text><rect class="sc-bar" x="150" y="248" width="350" height="30" rx="6"/><rect class="sc-tot" x="150" y="248" width="335" height="30" rx="6"/><text class="sc-v" x="512" y="270">95.6</text>
+    <path class="sc-pass" d="M367 8 V300"/>    <text class="sc-note" x="12" y="318">Every part is scored 0 to 100. The song passes when the total is 62 or more.</text>
+  </svg>
+  </div>
+  <p class="muted">The dashed gold line is the pass mark, 62.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Real check</th><th>Result</th><th>Limit</th></tr></thead>
+    <tbody>
+      <tr><td>Length</td><td>141.18 s (2:21)</td><td>at least 60 s</td></tr>
+      <tr><td>Clipped samples</td><td>0</td><td>0 allowed</td></tr>
+      <tr><td>MP3 true peak</td><td>-0.7 dBFS</td><td>at most -0.3 dBFS</td></tr>
+      <tr><td>Loudness</td><td>-10.3 LUFS</td><td>-12.5 to -10.0 LUFS</td></tr>
+      <tr><td>Stereo correlation</td><td>0.923</td><td>0.5 or more</td></tr>
+      <tr><td>MIDI notes</td><td>3,032</td><td>100 or more</td></tr>
+      <tr><td>Music judge score</td><td>95.6/100 (pass)</td><td>62 or more</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">Judge verdict: "Good: hook repeats well, chords fit the key, steady groove, sections change well, mix is balanced. Weak: no clear weak part."</p>
+
   <h3>Playing music on the laptop</h3>
   <div class="grid cards two">
     <div class="card"><h3>Playback and library</h3><p>Slave controls the local Metrolist music app through the standard Linux media interface (MPRIS). It can play a band, a song, an album or a mood, stop, skip, show what is playing and close the player. A play request looks in the real Metrolist library first and searches for a track only when the library has no match. Guests may play, stop, skip, ask what is playing and close the player.</p></div>
@@ -405,6 +749,34 @@
 <section id="control" class="wrap section">
   <h2>Control it from anywhere</h2>
   <p>Master talks to Slave from the laptop and from a phone. The phone joins a private encrypted network that connects only the owner's own devices. Pages are never opened on the open internet, and there is no router port forward. A guest can be given the chat page in guest mode: music and chat only, no private data.</p>
+  <h3>The remote control path</h3>
+  <div class="diagram">
+  <svg viewBox="0 0 600 352" role="img" aria-label="Phone connects over a private encrypted link to the laptop chat page and dashboard, which run a rule or one local model and then act on the laptop; the answer returns on the same private link. No public control and no port forward.">
+    <defs>
+      <marker id="ct-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8ee6b8"/></marker>
+      <marker id="ct-arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7cc4ff"/></marker>
+      <style>
+        .ct-bx{fill:#12202e;stroke:#2a4660;stroke-width:1.5}.ct-safe{fill:#10231d;stroke:#245242;stroke-width:1.5}.ct-lap{fill:#0f1821;stroke:#2a4660;stroke-width:2}.ct-pub{fill:#1c1a22;stroke:#5c4b80;stroke-width:1.5;stroke-dasharray:6 5}
+        .ct-t{fill:#eaf3fc;font:700 21px system-ui,sans-serif}.ct-s{fill:#a9bfd3;font:16px system-ui,sans-serif;font-weight:400}.ct-g{fill:#8ee6b8;font:700 16px system-ui,sans-serif}
+        .ct-ln{stroke:#8ee6b8;stroke-width:2.4;fill:none;marker-end:url(#ct-arr)}.ct-ln2{stroke:#7cc4ff;stroke-width:2.4;fill:none;marker-end:url(#ct-arr2)}
+      </style>
+    </defs>
+    <rect class="ct-bx" x="8" y="46" width="140" height="120" rx="14"/><text class="ct-t" x="78" y="98" text-anchor="middle">Phone</text><text class="ct-s" x="78" y="124" text-anchor="middle">owner only</text>
+    <path class="ct-ln" d="M150 86 H194"/>
+    <rect class="ct-safe" x="198" y="46" width="150" height="120" rx="14"/><text class="ct-t" x="273" y="90" text-anchor="middle">Private</text><text class="ct-t" x="273" y="114" text-anchor="middle">encrypted</text><text class="ct-t" x="273" y="138" text-anchor="middle">link</text><text class="ct-s" x="273" y="158" text-anchor="middle">own devices only</text>
+    <path class="ct-ln" d="M350 86 H384"/>
+    <rect class="ct-lap" x="388" y="12" width="204" height="190" rx="16"/><text class="ct-g" x="490" y="34" text-anchor="middle">ONE LAPTOP</text>
+    <rect class="ct-bx" x="402" y="44" width="176" height="42" rx="10"/><text class="ct-s" x="490" y="71" text-anchor="middle">chat page, dashboard</text>
+    <path class="ct-ln2" d="M490 88 V100"/>
+    <rect class="ct-bx" x="402" y="104" width="176" height="42" rx="10"/><text class="ct-s" x="490" y="131" text-anchor="middle">rule or one model</text>
+    <path class="ct-ln2" d="M490 148 V160"/>
+    <rect class="ct-bx" x="402" y="164" width="176" height="34" rx="10"/><text class="ct-s" x="490" y="187" text-anchor="middle">action on laptop</text>
+    <path class="ct-ln" d="M388 240 H150 V172"/>
+    <text class="ct-g" x="270" y="262" text-anchor="middle">answer goes back on the same private link</text>
+    <rect class="ct-pub" x="30" y="286" width="540" height="58" rx="10"/><text class="ct-s" x="300" y="310" text-anchor="middle">No public control. No router port forward.</text><text class="ct-s" x="300" y="332" text-anchor="middle">Public only: song page and radio page.</text>
+  </svg>
+  </div>
+
   <div class="grid cards two">
     <div class="card"><h3>How Master mode works</h3><p>The chat page decides who is asking. A request from the private home network or the owner's private phone link is the owner's session and gets Master commands. Guest mode is a separate state: it fails closed if it cannot be read, and private pages, memory, files and data refuse it. Master can also open a temporary read-only map link for 60 minutes; it closes by itself and shows only the public view.</p></div>
     <div class="card"><h3>The chat page</h3><p>The page has Ask (send a question or command) and Summary (a short summary of live dashboard facts). A queue sends one question at a time in order; a reload clears the queue, and the cap is 20. The input has Send and Clear. A presence dot shows when Slave is reachable, and a link opens the live brain map. Heard lines appear below when hearing is on.</p></div>

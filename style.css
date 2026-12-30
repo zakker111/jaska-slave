@@ -98,3 +98,31 @@ details p{margin:10px 0 2px}
 .prompt { background: #0b1620; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; overflow-x: auto; white-space: pre-wrap; color: #cfe3f3; font: 13px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; margin: 10px 0 4px; }
 .steps .prompt { margin-top: 10px; }
 @media (max-width: 760px) { .chat-shots { grid-template-columns: 1fr; } }
+
+.diagram svg{max-width:760px;margin:0 auto}
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0 0}
+.how-step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.how-step b{display:flex;gap:9px;align-items:flex-start;color:#eaf3fc}
+.how-step b span{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#10231d;border:1px solid #245242;color:var(--green);align-items:center;justify-content:center;font-size:.82rem;flex:none;margin-top:1px}
+.how-step p{margin:6px 0 0;font-size:.93rem}
+#how{border-top:none;padding-top:10px}
+h4{font-size:1.02rem;color:#d7e9fa;margin:26px 0 8px}
+.meta-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.meta-chips span{background:#122236;border:1px solid #2b4a68;border-radius:999px;padding:5px 12px;font-size:.88rem;color:#dcebf8}
+.quote{font-style:italic;color:#d5e4f2;margin:0}
+.media-card{margin:14px 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+.media-card img{display:block;width:100%;height:auto;border-radius:10px;background:#070d15;border:1px solid #1a2b3c}
+.media-card figcaption{color:var(--muted);font-size:.88rem;line-height:1.5;margin-top:8px;padding:0 4px}
+.media-card picture{display:block}
+.song-art{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start;margin:14px 0}
+.song-art .media-card{margin:0}
+.song-art figure:first-child{max-width:340px}
+.song-art figure:last-child{max-width:300px}
+.track-legend{margin:0 0 8px}
+.sw-dot{display:inline-block;width:10px;height:10px;border-radius:3px}
+.sw-dot.d1{background:#6fc3ff}.sw-dot.d2{background:#8ee6b8}.sw-dot.d3{background:#ffd27c}.sw-dot.d4{background:#c9a2ff}.sw-dot.d5{background:#ff8fa3}
+@keyframes howflow{to{stroke-dashoffset:-30}}
+@keyframes flflow{to{stroke-dashoffset:-44}}
+@keyframes brflow{to{stroke-dashoffset:-50}}
+@keyframes tlturn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.how-back,.fl-pulse,.br-pulse,.tl-hand{animation:none!important}}
