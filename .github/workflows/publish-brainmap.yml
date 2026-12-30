@@ -1,0 +1,56 @@
+name: Publish brain map screenshots
+on: push
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'zakker111/jaska-slave'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble images and patch page
+        run: |
+          python3 - <<'PY'
+          import base64, os, re, sys
+          def part(name):
+              return re.sub(r'\s+', '', open('_pub/'+name).read())
+          wide = base64.b64decode(part('w0.txt')+part('w1.txt')+part('w2.txt')+part('w3.txt'))
+          close = base64.b64decode(part('c0.txt')+part('c1.txt')+part('c2.txt')+part('c3.txt')+part('c4.txt'))
+          assert len(wide) == 14238, len(wide)
+          assert len(close) == 17260, len(close)
+          open('brainmap-wide.webp','wb').write(wide)
+          open('brainmap-close.webp','wb').write(close)
+          p='index.html'; s=open(p, encoding='utf-8').read()
+          def rep(a,b):
+              global s
+              assert s.count(a)==1, ('count', s.count(a), a[:60])
+              s=s.replace(a,b)
+          rep('  <p>All chat models run locally through Ollama on the same laptop. The list is small on purpose. Each model has one clear job.</p>\n',
+              '  <h3>Five local models, run by Ollama</h3>\n  <p>These five models are Ollama models. Ollama runs them on this laptop. The list is small on purpose. Each model has one clear job.</p>\n')
+          rep('    <thead><tr><th>Model</th><th>Size</th><th>Job</th><th>How it is loaded</th></tr></thead>',
+              '    <thead><tr><th>Ollama model</th><th>Size</th><th>Job</th><th>How it is loaded</th></tr></thead>')
+          rep('  </table></div>\n  <div class="grid cards two">\n    <div class="card"><h3>Loading rules</h3>',
+              '  </table></div>\n  <div class="card wide"><h3>What Ollama is</h3><p>Ollama is the free program that runs AI models on the laptop. It keeps the model files on disk, loads one into RAM when a question needs it, and frees it later. It listens only inside the laptop, and nothing reaches the cloud.</p><p>To see and manage them: <code>ollama list</code> shows the models on disk. The commands <code>model_usage</code> and <code>model_sizes</code> show real use and size, and <code>model_unload</code> shows the real loaded state and unloads a model. Only the small 0.5b is always loaded, to keep answers fast.</p></div>\n  <div class="grid cards two">\n    <div class="card"><h3>Loading rules</h3>')
+          m = re.search(r'[ \t]*<div class="card"><h3>What was removed and why</h3>.*?</div>\n', s)
+          assert m, 'removed card not found'
+          s = s[:m.start()] + s[m.end():]
+          fig = ('  <figure class="shots">\n'
+                 '    <img src="brainmap-wide.webp" width="600" height="356" loading="lazy" decoding="async" alt="Real screenshot of the live 3D brain map: many coloured clusters of nodes across the whole map, with links between them.">\n'
+                 '    <img src="brainmap-close.webp" width="480" height="285" loading="lazy" decoding="async" alt="Closer real screenshot of the live 3D brain map: a small group of nodes with coloured links between them.">\n'
+                 '    <figcaption>Two real screenshots of the live brain map on the laptop. Private details are blurred, so no real address, path or file name can be read. Only the general group names stay sharp.</figcaption>\n'
+                 '  </figure>\n')
+          rep('  <div class="grid cards two">\n    <div class="card"><h3>What a node is</h3>',
+              fig + '  <div class="grid cards two">\n    <div class="card"><h3>What a node is</h3>')
+          open(p,'w',encoding='utf-8').write(s)
+          import shutil
+          shutil.rmtree('_pub', ignore_errors=True)
+          os.remove('.github/workflows/publish-brainmap.yml')
+          print('done')
+          PY
+      - name: Commit result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish brain map screenshots and update the page"
+          git push
