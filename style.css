@@ -95,4 +95,6 @@ details p{margin:10px 0 2px}
 .chat-shots { display: grid; grid-template-columns: minmax(200px, 290px) 1fr; gap: 14px; align-items: start; }
 .chat-shots img { margin-bottom: 0; background: #dfe7ef; }
 .chat-shots figcaption { grid-column: 1 / -1; max-width: none; }
+.prompt { background: #0b1620; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; overflow-x: auto; white-space: pre-wrap; color: #cfe3f3; font: 13px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; margin: 10px 0 4px; }
+.steps .prompt { margin-top: 10px; }
 @media (max-width: 760px) { .chat-shots { grid-template-columns: 1fr; } }
