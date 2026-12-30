@@ -119,9 +119,10 @@
 
 <section id="models" class="wrap section">
   <h2>Models</h2>
-  <p>All chat models run locally through Ollama on the same laptop. The list is small on purpose. Each model has one clear job.</p>
+  <h3>Five local models, run by Ollama</h3>
+  <p>These five models are Ollama models. Ollama runs them on this laptop. The list is small on purpose. Each model has one clear job.</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>Model</th><th>Size</th><th>Job</th><th>How it is loaded</th></tr></thead>
+    <thead><tr><th>Ollama model</th><th>Size</th><th>Job</th><th>How it is loaded</th></tr></thead>
     <tbody>
       <tr><td><code>qwen2.5:0.5b</code></td><td>397 MB</td><td>Simple chat, facts, routing checks, formatting, music judge</td><td>Stays warm. Loaded at start with a 2 hour keep-alive.</td></tr>
       <tr><td><code>qwen2.5:1.5b</code></td><td>986 MB</td><td>Short code tasks and second opinion</td><td>Loads on demand, freed about 60 s after use.</td></tr>
@@ -130,9 +131,9 @@
       <tr><td><code>nomic-embed-text</code></td><td>274 MB</td><td>Meaning search over memory, archive and facts</td><td>Loads only when memory is indexed or searched.</td></tr>
     </tbody>
   </table></div>
+  <div class="card wide"><h3>What Ollama is</h3><p>Ollama is the free program that runs AI models on the laptop. It keeps the model files on disk, loads one into RAM when a question needs it, and frees it later. It listens only inside the laptop, and nothing reaches the cloud.</p><p>To see and manage them: <code>ollama list</code> shows the models on disk. The commands <code>model_usage</code> and <code>model_sizes</code> show real use and size, and <code>model_unload</code> shows the real loaded state and unloads a model. Only the small 0.5b is always loaded, to keep answers fast.</p></div>
   <div class="grid cards two">
     <div class="card"><h3>Loading rules</h3><p>Only the tiny 0.5b model is warmed at start, so its prompt is ready. Other models load only when a question needs them. Ollama keeps at most two models loaded, so the tiny model plus one larger model fit. A background watcher checks the loaded list every 10 seconds and warms the tiny model again if another request evicted it.</p></div>
-    <div class="card"><h3>What was removed and why</h3><p>Two unused models, <code>llama3.2:3b</code> (2.0 GB) and <code>phi3.5</code> (2.2 GB), were removed on 2026-12-30. A 30-day check of use logs found their calls all came from one day of testing and none since. Removing them freed about 4.2 GB of disk and removed unused choices from routing and fallback lists.</p></div>
     <div class="card"><h3>One model for one message</h3><p>The picker looks at the kind of ask. Mixed prompts, Finnish text, coding words and length change the choice. A fixed command always wins before the picker runs. The user can say "use the big model" or name a model to override one message.</p></div>
     <div class="card"><h3>Model review scores</h3><p>A local review tests 35 real tasks in 9 areas: chat, honesty, short code, reasoning, task management, Finnish, strict JSON, music judging and typo fixes. Latest overall scores: 0.5b 64, 1.5b 67, 3b 81, 7b 87 out of 100. The 3b is the everyday hard worker. The 7b is kept for the hardest asks because it is slow on a CPU.</p></div>
   </div>
@@ -188,6 +189,11 @@
     <text class="lb" x="40" y="286">A pulse travels both ways along a real link when something runs.</text>
   </svg>
   </div>
+  <figure class="shots">
+    <img src="brainmap-wide.webp" width="600" height="356" loading="lazy" decoding="async" alt="Real screenshot of the live 3D brain map: many coloured clusters of nodes across the whole map, with links between them.">
+    <img src="brainmap-close.webp" width="480" height="285" loading="lazy" decoding="async" alt="Closer real screenshot of the live 3D brain map: a small group of nodes with coloured links between them.">
+    <figcaption>Two real screenshots of the live brain map on the laptop. Private details are blurred, so no real address, path or file name can be read. Only the general group names stay sharp.</figcaption>
+  </figure>
   <div class="grid cards two">
     <div class="card"><h3>What a node is</h3><p>One node is one real thing: a file, folder, code module, command, model, service, device, page or learned note. Shape shows the kind. Files are diamonds, folders are open folders, modules are rings with a solid core, commands are triangles, models are stars and services are plus signs. Files and folders come from real imports, real paths and the disk tree. A node glows when it was used recently. Missing data says so plainly instead of a fake value.</p></div>
     <div class="card"><h3>Who builds the graph</h3><p>One server program runs the map page and its data. It reads real sources: the chat trace, memory and fact files, logs, workspace entries, real files, model use logs, systemd services, commands, devices, hearing logs, folder use and learned notes. Duplicate nodes for the same real path merge into one. A node or line whose source is gone is dropped. Another helper builds the layout, and the page draws it with Three.js WebGL, bundled locally.</p></div>
