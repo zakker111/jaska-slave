@@ -1,0 +1,47 @@
+name: publish-site-update
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply site patch and images
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, shutil, subprocess, urllib.request
+          files = {
+            'job5.patch': ('https://tmpfiles.org/dl/1798656475.8d2d753e24fea9a3/wxedwfza5D7Z/job5.patch', 'a34d1b4a8814b38f418b22ae27641b63a99ab843a90d11bae56d10cde5e0989a'),
+            'song-scratch-roll.webp': ('https://tmpfiles.org/dl/1798656475.386cca2046db4b45/wGeDwAzd5bXJ/song-scratch-roll.webp', '9344713254da6fd7650f3e2d56fd90f64e2b417d8609a01b5a00a082a6e47454'),
+            'song-scratch-roll-phone.webp': ('https://tmpfiles.org/dl/1798656476.0356e68653912463/w8eYwyzr5Dbs/song-scratch-roll-phone.webp', 'aed4236cfb4fba064ca29b71a5b4d021d61cf422ee3fa7cf0fb9893b6fd09c97'),
+            'song-scratch-cover.webp': ('https://tmpfiles.org/dl/1798656476.d75481f3eb278b9b/wAeAw6z15Cvi/song-scratch-cover.webp', 'f2dddc6c3f658e169b747340ef7df44901ba3dfb01a250be0f144e20c56122eb'),
+            'song-scratch-loop.webp': ('https://tmpfiles.org/dl/1798656477.d3a72d37bd33d4e4/wSejwsza5d3x/song-scratch-loop.webp', '9517a15233da84c7932ae888f3094062e6c1a91b7b027452546b049e0ff915f9'),
+          }
+          os.makedirs('/tmp/job5', exist_ok=True)
+          for name, (url, want) in files.items():
+              req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+              data = urllib.request.urlopen(req, timeout=120).read()
+              got = hashlib.sha256(data).hexdigest()
+              assert got == want, (name, got, want)
+              open('/tmp/job5/' + name, 'wb').write(data)
+          subprocess.run(['git', 'apply', '/tmp/job5/job5.patch'], check=True)
+          for name in ['song-scratch-roll.webp', 'song-scratch-roll-phone.webp', 'song-scratch-cover.webp', 'song-scratch-loop.webp']:
+              shutil.copy('/tmp/job5/' + name, name)
+          h = open('index.html', encoding='utf-8').read()
+          s = open('style.css', encoding='utf-8').read()
+          for m in ['id="how"', 'id="song-example"', 'id="timeline"', 'SCRATCH THE NIGHT', 'song-scratch-roll-phone.webp', 'song-scratch-loop.webp', '95.6/100', '170 BPM', '3,032 notes', 'How one model is picked from the five']:
+              assert m in h, m
+          assert '.how-grid' in s and '.prompt {' in s
+          assert h.count('<svg') == 12, h.count('<svg')
+          print('patch and images applied and verified')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          rm -f .github/workflows/publish-site-update.yml
+          git add -A
+          git commit -m 'Public site: inline diagrams, real song walkthrough, How it does things'
+          git push
